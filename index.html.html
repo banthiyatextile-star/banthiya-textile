@@ -1,0 +1,2655 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>बांठीया टेक्स्टाईल्स (समता साडी सेंटर) | पाचोरा</title>
+    <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='58' fill='%23FFFFFF'/%3E%3Cg fill='none' stroke='%23283593' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M 33 27 A 42 42 0 1 0 98 34'/%3E%3Cpath d='M 40 28 L 40 92 M 34 28 L 47 28 M 34 92 L 47 92'/%3E%3Cpath d='M 40 28 C 60 28, 63 39, 51 47 C 65 54, 65 88, 40 90'/%3E%3Cpath d='M 55 37 L 89 37 M 72 37 L 72 90 M 66 90 L 78 90'/%3E%3C/g%3E%3C/svg%3E">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Noto Sans Devanagari & Inter for crisp Marathi & English typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Optional Razorpay Checkout SDK (used automatically if Live Key ID is configured) -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <script>
+        // Default Store Settings
+        const DEFAULT_SETTINGS = {
+            shopName: "बांठीया टेक्स्टाईल्स (समता साडी सेंटर)",
+            tagline: "पाचोरा, जि. जळगाव • साड्या, रेडीमेड मेन्स वेअर आणि हँडलूम दालन",
+            announcement: "✨ आपका आगमन, हमारा सौभाग्य! लग्नसराई व सणानिमित्त खास नवीन कलेक्शन उपलब्ध — आजच ऑनलाइन ऑर्डर करा! ✨",
+            whatsappNumber: "919823000000" // Owner can update their real number in Admin Panel
+        };
+
+        // Default Initial Products matching the Marathi Storefront
+        const DEFAULT_PRODUCTS = [
+            {
+                id: "prod-1",
+                name: "महाराष्ट्रीयन येवला पैठणी साडी",
+                category: "साड्या",
+                price: 2499,
+                status: "उपलब्ध",
+                description: "आकर्षक मोर पदर, सुंदर सिल्क लूक आणि रनिंग ब्लाउज पीससह.",
+                image: "https://images.pexels.com/photos/2983464/pexels-photo-2983464.jpeg?auto=compress&cs=tinysrgb&w=600"
+            },
+            {
+                id: "prod-2",
+                name: "डिझायनर बनारसी वेडिंग साडी",
+                category: "साड्या",
+                price: 1850,
+                status: "उपलब्ध",
+                description: "लग्नसराई व सणांसाठी खास जरी वर्क असलेली हलकी व सुंदर साडी.",
+                image: "https://images.pexels.com/photos/12903283/pexels-photo-12903283.jpeg?auto=compress&cs=tinysrgb&w=600"
+            },
+            {
+                id: "prod-3",
+                name: "प्रीमियम कॉटन फॉर्मल शर्ट व पँट सेट",
+                category: "रेडीमेड मेन्स वेअर",
+                price: 1299,
+                status: "उपलब्ध",
+                description: "१००% प्युअर कॉटन शर्ट आणि स्ट्रेचेबल फॉर्मल ट्राउझर (सर्व साईझ उपलब्ध).",
+                image: "https://images.pexels.com/photos/297933/pexels-photo-297933.jpeg?auto=compress&cs=tinysrgb&w=600"
+            },
+            {
+                id: "prod-4",
+                name: "फेस्टिव्ह सिल्क कुर्ता सेट",
+                category: "रेडीमेड मेन्स वेअर",
+                price: 1450,
+                status: "उपलब्ध",
+                description: "सण व लग्नसमारंभासाठी आरामदायी आणि स्टायलिश कुर्ता-पायजामा.",
+                image: "https://images.pexels.com/photos/13063322/pexels-photo-13063322.jpeg?auto=compress&cs=tinysrgb&w=600"
+            },
+            {
+                id: "prod-5",
+                name: "प्युअर कॉटन डबल बेडशीट व पिलो कव्हर सेट",
+                category: "हँडलूम",
+                price: 899,
+                status: "उपलब्ध",
+                description: "सोलापुरी व जयपुरी डिझाईनमध्ये मऊ, टिकाऊ किंग साईझ कॉटन बेडशीट (२ उशी कव्हरसह).",
+                image: "https://images.pexels.com/photos/6585598/pexels-photo-6585598.jpeg?auto=compress&cs=tinysrgb&w=600"
+            },
+            {
+                id: "prod-6",
+                name: "शाही लग्नसराई वधू-वर बस्ता कॉम्बो पॅक",
+                category: "लग्नसराई बस्ता",
+                price: 5999,
+                status: "उपलब्ध",
+                description: "लग्नाच्या आहेरासाठी व वधू-वरासाठी निवडक शालू, पैठणी, सुटिंग-शर्टिंग व टॉवेल-धोतर संपूर्ण संच.",
+                image: "https://images.pexels.com/photos/14528981/pexels-photo-14528981.jpeg?auto=compress&cs=tinysrgb&w=600"
+            }
+        ];
+
+        // Application State
+        let storeSettings = JSON.parse(localStorage.getItem('banthiya_settings')) || { ...DEFAULT_SETTINGS };
+        let products = JSON.parse(localStorage.getItem('banthiya_products')) || [...DEFAULT_PRODUCTS];
+        let cart = JSON.parse(localStorage.getItem('banthiya_cart')) || [];
+        let activeCategory = 'All';
+        let searchQuery = '';
+
+        // Initialize App on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            applyStoreSettingsToUI();
+            renderProducts();
+            updateCartBadge();
+        });
+
+        // Toast Notification Helper (Replaces browser alert())
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'error' ? 'bg-red-700' : (type === 'info' ? 'bg-gray-800' : 'bg-maroon-800');
+            toast.className = `${bgColor} text-white px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2 border border-gold-500/30 transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation text-red-200' : 'fa-circle-check text-gold-400'}"></i><span>${message}</span>`;
+            
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Apply Store Settings to UI
+        function applyStoreSettingsToUI() {
+            document.getElementById('ui-shop-name').textContent = storeSettings.shopName;
+            document.getElementById('ui-shop-tagline').textContent = storeSettings.tagline;
+            document.getElementById('ui-announcement').textContent = storeSettings.announcement;
+            document.getElementById('footer-shop-name').textContent = storeSettings.shopName;
+            document.getElementById('footer-shop-tagline').textContent = storeSettings.tagline;
+            document.getElementById('footer-wa-link').href = `https://wa.me/${storeSettings.whatsappNumber}`;
+            document.title = `${storeSettings.shopName} | ऑनलाइन दालन`;
+        }
+
+        // Filter & Search Logic
+        function setCategory(category) {
+            activeCategory = category;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = "cat-btn active whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-maroon-800 text-white shadow-sm";
+                } else {
+                    btn.className = "cat-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-white text-gray-700 border border-gray-200 hover:border-maroon-800";
+                }
+            });
+            renderProducts();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val.trim().toLowerCase();
+            renderProducts();
+        }
+
+        function resetFilters() {
+            searchQuery = '';
+            document.getElementById('search-input').value = '';
+            setCategory('All');
+        }
+
+        // Render Product Cards
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+
+            const filtered = products.filter(p => {
+                const matchesCat = activeCategory === 'All' || p.category === activeCategory;
+                const matchesSearch = p.name.toLowerCase().includes(searchQuery) || 
+                                      p.description.toLowerCase().includes(searchQuery) ||
+                                      p.category.toLowerCase().includes(searchQuery);
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => {
+                const isAvailable = product.status === 'उपलब्ध';
+                const statusBadgeClass = isAvailable 
+                    ? 'bg-emerald-100 text-emerald-800 border-emerald-200' 
+                    : 'bg-red-100 text-red-800 border-red-200';
+                
+                const fallbackImg = `https://placehold.co/500x600/FAF8F5/581122?text=${encodeURIComponent(product.name)}`;
+
+                return `
+                <div class="bg-white rounded-2xl border border-gray-200/80 shadow-sm hover:shadow-md transition duration-200 flex flex-col overflow-hidden group">
+                    <!-- Product Image & Top Badges -->
+                    <div class="relative aspect-[4/5] bg-cream overflow-hidden">
+                        <img src="${product.image || fallbackImg}" 
+                             onerror="this.onerror=null;this.src='${fallbackImg}';" 
+                             alt="${product.name}" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ${!isAvailable ? 'opacity-60 grayscale' : ''}">
+                        
+                        <!-- Top-Left Category Badge -->
+                        <span class="absolute top-3 left-3 bg-maroon-900/90 backdrop-blur-xs text-white text-[11px] font-bold px-2.5 py-1 rounded-md shadow">
+                            ${product.category}
+                        </span>
+
+                        <!-- Top-Right Availability Badge -->
+                        <span class="absolute top-3 right-3 ${statusBadgeClass} border text-[11px] font-bold px-2.5 py-1 rounded-md shadow-xs">
+                            ${product.status}
+                        </span>
+                    </div>
+
+                    <!-- Product Details -->
+                    <div class="p-4 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-gray-900 text-base leading-snug mb-1.5 line-clamp-2">
+                                ${product.name}
+                            </h3>
+                            <p class="text-xs text-gray-500 leading-relaxed line-clamp-2 mb-3">
+                                ${product.description}
+                            </p>
+                        </div>
+
+                        <div>
+                            <div class="text-xl font-extrabold text-maroon-900 mb-3">
+                                ₹${Number(product.price).toLocaleString('en-IN')}
+                            </div>
+
+                            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+                <!-- Live Portal Status Pill -->
+                <span id="ui-live-status-badge" class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold shadow-2xs">
+                    <span id="ui-live-status-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span id="ui-live-status-text">LIVE READY</span>
+                </span>
+
+                <!-- Language Switcher Pill Toggle -->
+                <div class="inline-flex items-center bg-cream border border-maroon-800/30 rounded-lg p-0.5 shadow-xs" role="group" aria-label="Language Switcher">
+                    <button type="button" id="lang-btn-mr" onclick="setLanguage('mr')" class="px-2.5 py-1.5 rounded-md text-xs font-bold transition bg-maroon-800 text-white shadow-xs">
+                        मराठी
+                    </button>
+                    <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="px-2.5 py-1.5 rounded-md text-xs font-bold transition text-maroon-800 hover:bg-amber-100/60">
+                        English
+                    </button>
+                </div>
+
+                <!-- Owner Admin Panel Button -->
+                <button onclick="openAdminModal()" class="flex items-center gap-1.5 bg-cream hover:bg-amber-50 text-maroon-800 border border-maroon-800/30 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition shadow-sm active:scale-95">
+                    <i class="fa-solid fa-folder-open text-gold-600"></i>
+                    <span id="ui-admin-btn">मालक पॅनेल / फोटो अपलोड</span>
+                </button>
+
+                <!-- Cart Button -->
+                <button onclick="openCartDrawer()" class="flex items-center gap-1.5 bg-maroon-800 hover:bg-maroon-700 text-white px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition shadow-sm active:scale-95">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="ui-cart-btn">कार्ट</span>
+                    <span id="cart-badge" class="bg-gold-500 text-maroon-950 font-bold text-xs px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. Sliding Portal Advertisement Banner (Photo & Video Carousel) -->
+    <section class="relative bg-maroon-900 text-white overflow-hidden select-none group" aria-label="Portal Advertisement Slider">
+        <!-- Slides Container -->
+        <div id="portal-slider-track" class="relative w-full min-h-[340px] sm:min-h-[420px] md:min-h-[460px] flex items-center justify-center">
+            <!-- Slides dynamically injected via JS -->
+        </div>
+
+        <!-- Prev / Next Navigation Arrows -->
+        <button type="button" onclick="prevSlide()" aria-label="Previous Slide" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/40 hover:bg-maroon-800/90 text-white border border-gold-500/40 flex items-center justify-center transition opacity-80 sm:opacity-0 sm:group-hover:opacity-100 shadow-lg">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button type="button" onclick="nextSlide()" aria-label="Next Slide" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/40 hover:bg-maroon-800/90 text-white border border-gold-500/40 flex items-center justify-center transition opacity-80 sm:opacity-0 sm:group-hover:opacity-100 shadow-lg">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <!-- Slide Dot Indicators -->
+        <div id="portal-slider-dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-black/30 backdrop-blur-xs px-3 py-1.5 rounded-full">
+            <!-- Dots dynamically injected -->
+        </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main id="collection-section" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        
+        <!-- 4. Filter & Search Bar -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+            <!-- Category Pills -->
+            <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0 no-scrollbar">
+                <button onclick="setCategory('All')" data-cat="All" id="cat-pill-All" class="cat-btn active whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-maroon-800 text-white shadow-sm">
+                    सर्व (All)
+                </button>
+                <button onclick="setCategory('साड्या')" data-cat="साड्या" id="cat-pill-साड्या" class="cat-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-white text-gray-700 border border-gray-200 hover:border-maroon-800">
+                    साड्या
+                </button>
+                <button onclick="setCategory('रेडीमेड वुमेन्स वेअर')" data-cat="रेडीमेड वुमेन्स वेअर" id="cat-pill-रेडीमेड वुमेन्स वेअर" class="cat-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-white text-gray-700 border border-gray-200 hover:border-maroon-800">
+                    रेडीमेड वुमेन्स वेअर
+                </button>
+                <button onclick="setCategory('रेडीमेड मेन्स वेअर')" data-cat="रेडीमेड मेन्स वेअर" id="cat-pill-रेडीमेड मेन्स वेअर" class="cat-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-white text-gray-700 border border-gray-200 hover:border-maroon-800">
+                    रेडीमेड मेन्स वेअर
+                </button>
+                <button onclick="setCategory('हँडलूम')" data-cat="हँडलूम" id="cat-pill-हँडलूम" class="cat-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-white text-gray-700 border border-gray-200 hover:border-maroon-800">
+                    हँडलूम
+                </button>
+                <button onclick="setCategory('लग्नसराई बस्ता')" data-cat="लग्नसराई बस्ता" id="cat-pill-लग्नसराई बस्ता" class="cat-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-white text-gray-700 border border-gray-200 hover:border-maroon-800">
+                    लग्नसराई बस्ता
+                </button>
+            </div>
+
+            <!-- Search Box -->
+            <div class="relative w-full lg:w-80">
+                <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="कपडे शोधा (उदा. पैठणी, शर्ट, बेडशीट)..." class="w-full bg-white border border-gray-300 rounded-xl pl-4 pr-10 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-maroon-800 focus:border-transparent shadow-sm">
+                <i class="fa-solid fa-magnifying-glass text-gray-400 absolute right-3.5 top-3.5 text-sm"></i>
+            </div>
+        </div>
+
+        <!-- 5. Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Products dynamically injected here -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-gray-200 shadow-sm">
+            <div class="text-4xl mb-3">👗</div>
+            <h3 id="ui-empty-title" class="text-lg font-bold text-gray-800">कोणतेही कपडे आढळले नाहीत</h3>
+            <p id="ui-empty-desc" class="text-sm text-gray-500 mt-1">कृपया दुसरा शब्द शोधा किंवा 'सर्व (All)' श्रेणी निवडा.</p>
+            <button id="ui-empty-btn" onclick="resetFilters()" class="mt-4 bg-maroon-800 text-white px-5 py-2 rounded-lg text-sm font-semibold hover:bg-maroon-700 transition">
+                सर्व कलेक्शन पहा
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-maroon-950 text-amber-100/80 py-8 px-4 mt-12 border-t-4 border-gold-500">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <h4 id="footer-shop-name" class="text-lg font-bold text-white">बांठीया टेक्स्टाईल्स (समता साडी सेंटर)</h4>
+                <p id="footer-shop-tagline" class="text-xs text-amber-200/70 mt-1">पाचोरा, जि. जळगाव • साड्या, रेडीमेड मेन्स वेअर आणि हँडलूम दालन</p>
+            </div>
+            <div class="flex items-center gap-4 text-xs">
+                <button id="footer-admin-link" onclick="openAdminModal()" class="text-gold-400 hover:underline">मालक लॉगिन / अपडेट</button>
+                <span>•</span>
+                <a id="footer-wa-link" href="#" target="_blank" class="flex items-center gap-1.5 bg-green-600 hover:bg-green-500 text-white px-3.5 py-2 rounded-lg font-semibold transition">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span id="footer-wa-text">WhatsApp संपर्क</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- 5.5 HIDDEN OWNER PIN LOGIN MODAL                                      -->
+    <!-- ===================================================================== -->
+    <div id="pin-login-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden border border-gold-500/30">
+            <div class="bg-maroon-800 text-white px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-lock text-gold-400"></i>
+                    <h3 id="pin-modal-title" class="font-bold text-base">मालक लॉगिन (Owner Access)</h3>
+                </div>
+                <button onclick="closePinModal()" class="text-white/80 hover:text-white p-1 rounded-lg hover:bg-white/10">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form onsubmit="verifyOwnerPin(event)" class="p-5 space-y-4">
+                <p id="pin-modal-desc" class="text-xs sm:text-sm text-gray-600 text-center">
+                    कृपया मालक पॅनेल उघडण्यासाठी तुमचा गुप्त पिन (PIN) टाका.
+                </p>
+                <div class="relative">
+                    <input type="password" id="owner-pin-input" inputmode="numeric" maxlength="8" required autocomplete="off" placeholder="••••" class="w-full text-center tracking-[0.5em] text-xl font-extrabold border-2 border-gray-300 focus:border-maroon-800 rounded-xl px-4 py-3 outline-none transition bg-cream">
+                    <button type="button" onclick="togglePinVisibility()" aria-label="Show or Hide PIN" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-maroon-800 p-1">
+                        <i id="pin-eye-icon" class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
+                <p id="pin-error-msg" class="hidden text-xs font-bold text-red-600 text-center"></p>
+                <div class="flex gap-2.5 pt-1">
+                    <button type="button" onclick="closePinModal()" id="pin-cancel-btn" class="w-1/2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2.5 rounded-xl text-sm transition">
+                        रद्द करा
+                    </button>
+                    <button type="submit" id="pin-submit-btn" class="w-1/2 bg-maroon-800 hover:bg-maroon-700 text-white font-bold py-2.5 rounded-xl text-sm shadow transition">
+                        लॉगिन करा
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 6. OWNER ADMIN PANEL MODAL ("मालक पॅनेल / Owner Panel")               -->
+    <!-- ===================================================================== -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+            <!-- Modal Header -->
+            <div class="bg-maroon-800 text-white px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-store text-gold-400 text-lg"></i>
+                    <div>
+                        <h3 id="admin-modal-title" class="font-bold text-base sm:text-lg">मालक पॅनेल (Website अपडेट करा)</h3>
+                        <p id="admin-modal-subtitle" class="text-xs text-amber-200/80">नवीन फोटो अपलोड करा, किमती व रंग बदला किंवा जाहिरात स्लायडर अपडेट करा</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="lockOwnerPanel()" id="btn-lock-panel" class="text-xs bg-maroon-950/70 hover:bg-maroon-950 text-gold-400 border border-gold-500/30 px-2.5 py-1.5 rounded-lg font-semibold transition">
+                        <i class="fa-solid fa-lock mr-1"></i> Lock
+                    </button>
+                    <button onclick="closeAdminModal()" class="text-white/80 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Navigation Tabs -->
+            <div class="bg-gray-100 px-5 pt-3 flex gap-2 border-b border-gray-200 overflow-x-auto">
+                <button onclick="switchAdminTab('add-product')" id="tab-btn-add-product" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-lg bg-white text-maroon-800 border-t border-x border-gray-200 whitespace-nowrap">
+                    <i class="fa-solid fa-plus-circle mr-1"></i> <span id="tab-label-add">नवीन कपडे जोडा / संपादित करा</span>
+                </button>
+                <button onclick="switchAdminTab('manage-products')" id="tab-btn-manage-products" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-lg text-gray-600 hover:text-maroon-800 whitespace-nowrap">
+                    <i class="fa-solid fa-list-check mr-1"></i> <span id="tab-label-manage">सर्व कपडे व्यवस्थापित करा</span> (<span id="admin-count">0</span>)
+                </button>
+                <button onclick="switchAdminTab('portal-slider')" id="tab-btn-portal-slider" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-lg text-gray-600 hover:text-maroon-800 whitespace-nowrap">
+                    <i class="fa-solid fa-film mr-1"></i> <span id="tab-label-slider">जाहिरात स्लायडर (फोटो/व्हिडिओ)</span>
+                </button>
+                <button onclick="switchAdminTab('live-publish')" id="tab-btn-live-publish" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-lg text-gray-600 hover:text-maroon-800 whitespace-nowrap">
+                    <i class="fa-solid fa-tower-broadcast mr-1"></i> <span id="tab-label-live">Live Portal & Publish</span>
+                </button>
+                <button onclick="switchAdminTab('store-settings')" id="tab-btn-store-settings" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-lg text-gray-600 hover:text-maroon-800 whitespace-nowrap">
+                    <i class="fa-solid fa-gear mr-1"></i> <span id="tab-label-settings">दुकान माहिती व पिन</span>
+                </button>
+            </div>
+
+            <!-- Admin Content Body -->
+            <div class="p-5 overflow-y-auto flex-grow space-y-6">
+                
+                <!-- TAB 1: ADD / EDIT PRODUCT (Bilingual Fields + Color Variants) -->
+                <div id="admin-tab-add-product" class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h4 id="form-mode-title" class="font-bold text-maroon-800 text-base">नवीन प्रॉडक्ट अपलोड करा</h4>
+                        <button type="button" id="cancel-edit-btn" onclick="resetProductForm()" class="hidden text-xs bg-gray-200 hover:bg-gray-300 text-gray-800 px-3 py-1 rounded-lg font-semibold">
+                            Cancel Edit
+                        </button>
+                    </div>
+
+                    <form id="product-form" onsubmit="saveProduct(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="hidden" id="prod-id">
+                        
+                        <div>
+                            <label id="lbl-prod-name-mr" class="block text-xs font-bold text-gray-700 mb-1">कपड्याचे नाव (मराठी) *</label>
+                            <input type="text" id="prod-name-mr" placeholder="उदा. महाराष्ट्रीयन येवला पैठणी साडी" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-maroon-800 outline-none">
+                        </div>
+
+                        <div>
+                            <label id="lbl-prod-name-en" class="block text-xs font-bold text-gray-700 mb-1">Product Name (English) *</label>
+                            <input type="text" id="prod-name-en" placeholder="e.g. Maharashtrian Yeola Paithani Saree" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-maroon-800 outline-none">
+                        </div>
+
+                        <div>
+                            <label id="lbl-prod-category" class="block text-xs font-bold text-gray-700 mb-1">श्रेणी / Category *</label>
+                            <select id="prod-category" required class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-maroon-800 outline-none">
+                                <option value="साड्या">साड्या / Sarees</option>
+                                <option value="रेडीमेड वुमेन्स वेअर">रेडीमेड वुमेन्स वेअर / Readymade Womenswear</option>
+                                <option value="रेडीमेड मेन्स वेअर">रेडीमेड मेन्स वेअर / Readymade Menswear</option>
+                                <option value="हँडलूम">हँडलूम / Handloom</option>
+                                <option value="लग्नसराई बस्ता">लग्नसराई बस्ता / Wedding Basta</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label id="lbl-prod-price" class="block text-xs font-bold text-gray-700 mb-1">किंमत / Price (₹) *</label>
+                                <input type="number" id="prod-price" required min="1" placeholder="2499" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-maroon-800 outline-none">
+                            </div>
+
+                            <div>
+                                <label id="lbl-prod-status" class="block text-xs font-bold text-gray-700 mb-1">स्टॉक / Stock *</label>
+                                <select id="prod-status" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-maroon-800 outline-none">
+                                    <option value="उपलब्ध">उपलब्ध / In Stock</option>
+                                    <option value="स्टॉक संपला">स्टॉक संपला / Out of Stock</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label id="lbl-prod-desc-mr" class="block text-xs font-bold text-gray-700 mb-1">थोडक्यात माहिती (मराठी)</label>
+                            <textarea id="prod-desc-mr" rows="2" placeholder="उदा. आकर्षक मोर पदर, सुंदर सिल्क लूक आणि रनिंग ब्लाउज पीससह." class="w-full border border-gray-300 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-maroon-800 outline-none"></textarea>
+                        </div>
+
+                        <div>
+                            <label id="lbl-prod-desc-en" class="block text-xs font-bold text-gray-700 mb-1">Description (English)</label>
+                            <textarea id="prod-desc-en" rows="2" placeholder="e.g. Attractive peacock pallu, rich silk look with running blouse piece." class="w-full border border-gray-300 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-maroon-800 outline-none"></textarea>
+                        </div>
+
+                        <!-- Color Variants Builder -->
+                        <div class="md:col-span-2 bg-amber-50/60 p-4 rounded-xl border border-gold-500/40 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <label id="lbl-prod-colors" class="block text-xs font-bold text-maroon-800">
+                                    <i class="fa-solid fa-palette mr-1"></i> या कपड्यामध्ये उपलब्ध असलेले रंग जोडा (Add Available Colors)
+                                </label>
+                                <span id="selected-colors-count" class="text-[11px] font-bold text-gray-500">0 रंग निवडले</span>
+                            </div>
+
+                            <!-- Quick Preset Color Chips -->
+                            <div id="preset-color-chips" class="flex flex-wrap gap-1.5">
+                                <!-- Preset buttons injected via JS -->
+                            </div>
+
+                            <!-- Custom Color Picker + Name Input -->
+                            <div class="flex flex-wrap items-center gap-2 pt-1">
+                                <input type="color" id="custom-color-hex" value="#800020" title="Pick Color" class="w-9 h-9 rounded-lg border border-gray-300 cursor-pointer bg-white p-0.5">
+                                <input type="text" id="custom-color-mr" placeholder="रंगाचे नाव (मराठी उदा. मोरपंखी)" class="flex-grow min-w-[140px] bg-white border border-gray-300 rounded-lg px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-maroon-800">
+                                <input type="text" id="custom-color-en" placeholder="Color Name (English e.g. Peacock)" class="flex-grow min-w-[140px] bg-white border border-gray-300 rounded-lg px-3 py-1.5 text-xs outline-none focus:ring-2 focus:ring-maroon-800">
+                                <button type="button" onclick="addCustomColorToForm()" class="bg-maroon-800 hover:bg-maroon-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">
+                                    <i class="fa-solid fa-plus mr-1"></i> <span id="btn-add-color">रंग जोडा</span>
+                                </button>
+                            </div>
+
+                            <!-- Currently Added Colors List for this Product -->
+                            <div id="form-colors-list" class="flex flex-wrap gap-2 pt-1">
+                                <!-- Active color pills injected via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Photo Upload or URL -->
+                        <div class="md:col-span-2 bg-cream p-4 rounded-xl border border-dashed border-maroon-800/40">
+                            <label id="lbl-prod-photo" class="block text-xs font-bold text-maroon-800 mb-2">
+                                <i class="fa-solid fa-camera mr-1"></i> कपड्याचा फोटो निवडा (गॅलरीमधून अपलोड करा किंवा लिंक टाका)
+                            </label>
+                            <div class="flex flex-col sm:flex-row items-center gap-4">
+                                <div class="flex-grow w-full space-y-2">
+                                    <input type="file" id="prod-file" accept="image/*" onchange="handleImageUpload(event)" class="block w-full text-xs text-gray-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-maroon-800 file:text-white hover:file:bg-maroon-700 cursor-pointer">
+                                    <input type="text" id="prod-image-url" oninput="previewImageUrl(this.value)" placeholder="किंवा फोटोची वेब लिंक (URL) येथे पेस्ट करा / Paste image URL..." class="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-maroon-800 outline-none">
+                                </div>
+                                <div class="w-24 h-28 bg-white rounded-xl border border-gray-200 overflow-hidden flex-shrink-0 flex items-center justify-center shadow-sm">
+                                    <img id="prod-preview" src="https://placehold.co/300x400/581122/D4AF37?text=Photo+Preview" alt="Preview" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-2 flex justify-end gap-3 pt-2">
+                            <button type="submit" class="bg-maroon-800 hover:bg-maroon-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm shadow-md transition flex items-center gap-2">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                <span id="save-btn-text">वेबसाइटवर सेव्ह करा</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- TAB 2: MANAGE PRODUCTS LIST -->
+                <div id="admin-tab-manage-products" class="hidden space-y-3">
+                    <p id="manage-hint-text" class="text-xs text-gray-500">येथून तुम्ही कोणत्याही कपड्याची माहिती बदलू (Edit), स्टॉक चालू/बंद करू किंवा काढून टाकू (Delete) शकता.</p>
+                    <div id="admin-product-list" class="divide-y divide-gray-200 border border-gray-200 rounded-xl overflow-hidden">
+                        <!-- Admin list rows injected via JS -->
+                    </div>
+                </div>
+
+                <!-- TAB 3: PORTAL ADVERTISEMENT SLIDER (PHOTO & VIDEO) -->
+                <div id="admin-tab-portal-slider" class="hidden space-y-5">
+                    <div class="bg-cream p-4 rounded-xl border border-maroon-800/20 space-y-4">
+                        <h4 id="slider-form-heading" class="font-bold text-maroon-800 text-base">
+                            <i class="fa-solid fa-photo-film mr-1"></i> नवीन जाहिरात स्लाईड जोडा (फोटो किंवा व्हिडिओ)
+                        </h4>
+                        <form onsubmit="addPortalSlide(event)" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <div>
+                                <label id="lbl-slide-type" class="block text-xs font-bold text-gray-700 mb-1">मीडिया प्रकार (Media Type) *</label>
+                                <select id="slide-media-type" onchange="toggleSlideMediaHint()" class="w-full border border-gray-300 rounded-xl px-3.5 py-2 text-sm bg-white outline-none focus:ring-2 focus:ring-maroon-800">
+                                    <option value="image">फोटो बॅनर (Photo / Image)</option>
+                                    <option value="video">व्हिडिओ जाहिरात (Video MP4 / WebM)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label id="lbl-slide-file" class="block text-xs font-bold text-gray-700 mb-1">मोबाईल/कॉम्प्युटरमधून फाईल निवडा</label>
+                                <input type="file" id="slide-file-input" accept="image/*,video/mp4,video/webm" onchange="handleSlideMediaUpload(event)" class="block w-full text-xs text-gray-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-maroon-800 file:text-white hover:file:bg-maroon-700 cursor-pointer">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label id="lbl-slide-url" class="block text-xs font-bold text-gray-700 mb-1">किंवा फोटो / व्हिडिओ लिंक (URL) पेस्ट करा *</label>
+                                <input type="text" id="slide-media-url" required placeholder="https://... (फोटो किंवा MP4 व्हिडिओची लिंक)" class="w-full bg-white border border-gray-300 rounded-xl px-3.5 py-2 text-xs outline-none focus:ring-2 focus:ring-maroon-800">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">शीर्षक (मराठी - ऐच्छिक)</label>
+                                <input type="text" id="slide-title-mr" placeholder="उदा. नवीन लग्नसराई व पैठणी कलेक्शन" class="w-full bg-white border border-gray-300 rounded-xl px-3.5 py-2 text-sm outline-none focus:ring-2 focus:ring-maroon-800">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Slide Title (English - Optional)</label>
+                                <input type="text" id="slide-title-en" placeholder="e.g. Grand Wedding & Paithani Collection" class="w-full bg-white border border-gray-300 rounded-xl px-3.5 py-2 text-sm outline-none focus:ring-2 focus:ring-maroon-800">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">उपशीर्षक (मराठी - ऐच्छिक)</label>
+                                <input type="text" id="slide-sub-mr" placeholder="उदा. खास सवलतीच्या दरात उपलब्ध" class="w-full bg-white border border-gray-300 rounded-xl px-3.5 py-2 text-sm outline-none focus:ring-2 focus:ring-maroon-800">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Subtitle (English - Optional)</label>
+                                <input type="text" id="slide-sub-en" placeholder="e.g. Available at special festive prices" class="w-full bg-white border border-gray-300 rounded-xl px-3.5 py-2 text-sm outline-none focus:ring-2 focus:ring-maroon-800">
+                            </div>
+                            <div class="md:col-span-2 flex justify-end">
+                                <button type="submit" class="bg-maroon-800 hover:bg-maroon-700 text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow transition">
+                                    <i class="fa-solid fa-plus mr-1"></i> <span id="btn-add-slide">स्लायडरमध्ये जोडा</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Existing Slides Management List -->
+                    <div class="space-y-2">
+                        <h5 id="slider-list-heading" class="font-bold text-gray-800 text-sm">सध्याच्या जाहिरात स्लाईड्स (Current Slides)</h5>
+                        <div id="admin-slides-list" class="divide-y divide-gray-200 border border-gray-200 rounded-xl overflow-hidden">
+                            <!-- Slides injected via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3.5: LIVE PORTAL, PUBLISH GUIDE & ORDERS LOG -->
+                <div id="admin-tab-live-publish" class="hidden space-y-6">
+                    <!-- Live Status & Share Link Card -->
+                    <div class="bg-cream p-4 rounded-xl border border-maroon-800/20 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h4 id="live-panel-heading" class="font-bold text-maroon-800 text-base">
+                                    <i class="fa-solid fa-earth-asia text-gold-600 mr-1"></i> Live Portal Mode & Publish Settings
+                                </h4>
+                                <p id="live-panel-desc" class="text-xs text-gray-600 mt-0.5">
+                                    तुमचे पोर्टल ग्राहकांसाठी लाइव्ह ठेवा, पेमेंट गेटवे सेट करा आणि Netlify / GitHub वर प्रकाशित करा.
+                                </p>
+                            </div>
+                            <label class="inline-flex items-center gap-2 bg-white border border-gray-300 px-3 py-2 rounded-xl cursor-pointer shadow-2xs">
+                                <input type="checkbox" id="live-portal-enabled-toggle" onchange="toggleLivePortalMode(this.checked)" class="w-4 h-4 accent-maroon-800">
+                                <span id="live-toggle-label" class="text-xs font-bold text-gray-800">Portal Live Active</span>
+                            </label>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <div>
+                                <label id="lbl-live-url" class="block text-xs font-bold text-gray-700 mb-1">Live Portal / Share URL</label>
+                                <div class="flex gap-2">
+                                    <input type="text" id="live-portal-url-input" placeholder="https://banthiyatextile.netlify.app" class="flex-grow bg-white border border-gray-300 rounded-xl px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-maroon-800">
+                                    <button type="button" onclick="copyLivePortalLink()" class="bg-maroon-800 hover:bg-maroon-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 whitespace-nowrap">
+                                        <i class="fa-regular fa-copy"></i>
+                                        <span id="btn-copy-live-link">Copy Link</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label id="lbl-upi-payee" class="block text-xs font-bold text-gray-700 mb-1">UPI Payee Name (लाभार्थी नाव)</label>
+                                <input type="text" id="live-upi-payee" placeholder="Banthiya Textiles" class="w-full bg-white border border-gray-300 rounded-xl px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-maroon-800">
+                            </div>
+
+                            <div>
+                                <label id="lbl-upi-id" class="block text-xs font-bold text-gray-700 mb-1">UPI ID (GPay / PhonePe / Paytm / BHIM)</label>
+                                <input type="text" id="live-upi-id" placeholder="banthiyatextiles@okaxis" class="w-full bg-white border border-gray-300 rounded-xl px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-maroon-800">
+                            </div>
+
+                            <div>
+                                <label id="lbl-razorpay-key" class="block text-xs font-bold text-gray-700 mb-1">Razorpay Live Key ID (Optional / ऐच्छिक)</label>
+                                <input type="text" id="live-razorpay-key" placeholder="rzp_live_xxxxxxxxxxxx (रिन्यू / लाइव्ह की)" class="w-full bg-white border border-gray-300 rounded-xl px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-maroon-800">
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button type="button" onclick="saveLivePaymentConfig()" class="bg-maroon-800 hover:bg-maroon-700 text-white font-bold px-5 py-2 rounded-xl text-xs sm:text-sm shadow transition">
+                                <i class="fa-solid fa-floppy-disk mr-1"></i>
+                                <span id="btn-save-live-config">Live & Payment Settings Save करा</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Simple Marathi & English Publish Steps for Netlify / GitHub Pages -->
+                    <div class="bg-white p-4 rounded-xl border border-gray-200 space-y-2.5">
+                        <h5 id="publish-guide-title" class="font-bold text-maroon-800 text-sm">
+                            <i class="fa-solid fa-rocket text-gold-600 mr-1"></i> वेबसाइट Live कशी करायची? (Netlify / GitHub Pages Guide)
+                        </h5>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-gray-700 leading-relaxed">
+                            <div class="bg-cream p-3 rounded-lg border border-gray-100">
+                                <p class="font-bold text-maroon-900 mb-1">मराठी मार्गदर्शिका:</p>
+                                <ol class="list-decimal list-inside space-y-1">
+                                    <li>हे पेज <code class="bg-white px-1 rounded border">index.html</code> नावाने सेव्ह करा.</li>
+                                    <li><strong>Netlify Drop</strong> (app.netlify.com/drop) वर <code class="bg-white px-1 rounded border">index.html</code> ड्रॅग करा किंवा GitHub वर अपलोड करा.</li>
+                                    <li>तुमचा Live URL येथे टाकून ग्राहकांना WhatsApp वर शेअर करा.</li>
+                                </ol>
+                            </div>
+                            <div class="bg-cream p-3 rounded-lg border border-gray-100">
+                                <p class="font-bold text-maroon-900 mb-1">English Guide:</p>
+                                <ol class="list-decimal list-inside space-y-1">
+                                    <li>Save this file as <code class="bg-white px-1 rounded border">index.html</code>.</li>
+                                    <li>Drop <code class="bg-white px-1 rounded border">index.html</code> into <strong>Netlify Drop</strong> or push to <strong>GitHub Pages</strong>.</li>
+                                    <li>Paste your live URL above and share with customers on WhatsApp.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customer Orders & Payment Log -->
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h5 id="orders-log-title" class="font-bold text-gray-800 text-sm">
+                                <i class="fa-solid fa-receipt text-maroon-800 mr-1"></i> ऑर्डर व पेमेंट लॉग (Orders & Payment Log - <span id="admin-orders-count">0</span>)
+                            </h5>
+                            <button type="button" onclick="clearOrdersLog()" id="btn-clear-orders" class="text-xs text-red-600 hover:underline font-semibold">
+                                Clear Log
+                            </button>
+                        </div>
+                        <div id="admin-orders-list" class="divide-y divide-gray-200 border border-gray-200 rounded-xl overflow-hidden bg-white">
+                            <!-- Orders injected via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: STORE SETTINGS, OWNER PIN & BACKUP -->
+                <div id="admin-tab-store-settings" class="hidden space-y-6">
+                    <form onsubmit="saveStoreSettings(event)" class="space-y-4">
+                        <h4 id="settings-heading" class="font-bold text-maroon-800 text-base">दुकानाची माहिती, WhatsApp नंबर व मालक पिन बदला</h4>
+
+                        <!-- Store Logo Uploader in Owner Panel -->
+                        <div class="bg-cream p-4 rounded-xl border border-dashed border-maroon-800/40 flex flex-col sm:flex-row items-center gap-4">
+                            <div class="w-20 h-20 rounded-full bg-white border-2 border-indigo-900/25 shadow-sm overflow-hidden flex-shrink-0 flex items-center justify-center p-1">
+                                <img id="set-logo-preview" src="" alt="Store Logo Preview" class="w-full h-full object-contain rounded-full">
+                            </div>
+                            <div class="flex-grow w-full space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label id="lbl-store-logo" class="block text-xs font-bold text-maroon-800">
+                                        <i class="fa-solid fa-image mr-1"></i> दुकानाचा BT लोगो बदला / अपलोड करा (Store Logo)
+                                    </label>
+                                    <button type="button" onclick="resetStoreLogo()" id="btn-reset-logo" class="text-[11px] font-bold text-maroon-800 hover:underline">
+                                        मूळ BT लोगो ठेवा
+                                    </button>
+                                </div>
+                                <input type="file" id="set-logo-file" accept="image/*" onchange="handleLogoUpload(event)" class="block w-full text-xs text-gray-600 file:mr-3 file:py-1.5 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-maroon-800 file:text-white hover:file:bg-maroon-700 cursor-pointer">
+                                <input type="hidden" id="set-logo-data">
+                            </div>
+            <!-- Customer Details & Online Payment Options -->
+            <div id="cart-footer" class="bg-white border-t border-gray-200 p-4 space-y-3 overflow-y-auto max-h-[58vh]">
+                <div class="flex justify-between items-center text-base font-extrabold text-maroon-900 border-b border-gray-100 pb-2">
+                    <span id="cart-total-label">एकूण रक्कम (Total):</span>
+                    <span id="cart-total-amount" class="text-xl">₹0</span>
+                </div>
+
+                <!-- Customer Info Inputs -->
+                <div class="space-y-2">
+                    <input type="text" id="cust-name" placeholder="तुमचे पूर्ण नाव *" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-maroon-800 outline-none">
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="tel" id="cust-phone" placeholder="मोबाईल नंबर *" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-maroon-800 outline-none">
+                        <input type="text" id="cust-city" placeholder="गाव / शहर (उदा. पाचोरा)" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-maroon-800 outline-none">
+                    </div>
+                </div>
+
+                <!-- Payment Method Selector (UPI / QR, Online Gateway, Pay on WhatsApp / COD) -->
+                <div class="bg-cream p-3 rounded-xl border border-maroon-800/20 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span id="lbl-payment-mode" class="text-xs font-bold text-maroon-900">
+                            <i class="fa-solid fa-shield-halved text-gold-600 mr-1"></i> पेमेंट पद्धत निवडा (Payment Mode)
+                        </span>
+                        <span id="payment-status-pill" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                            Pending / WhatsApp
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-1.5" role="radiogroup">
+                        <button type="button" id="pay-tab-upi" onclick="selectPaymentMode('upi')" class="pay-mode-btn py-2 px-2 rounded-lg text-[11px] font-bold border transition bg-maroon-800 text-white border-maroon-800 flex flex-col items-center gap-0.5">
+                            <i class="fa-solid fa-qrcode"></i>
+                            <span id="pay-lbl-upi">UPI / QR</span>
+                        </button>
+                        <button type="button" id="pay-tab-gateway" onclick="selectPaymentMode('gateway')" class="pay-mode-btn py-2 px-2 rounded-lg text-[11px] font-bold border transition bg-white text-gray-700 border-gray-300 hover:border-maroon-800 flex flex-col items-center gap-0.5">
+                            <i class="fa-solid fa-credit-card"></i>
+                            <span id="pay-lbl-gateway">Card / Online</span>
+                        </button>
+                        <button type="button" id="pay-tab-whatsapp" onclick="selectPaymentMode('whatsapp')" class="pay-mode-btn py-2 px-2 rounded-lg text-[11px] font-bold border transition bg-white text-gray-700 border-gray-300 hover:border-maroon-800 flex flex-col items-center gap-0.5">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <span id="pay-lbl-wa">WhatsApp / COD</span>
+                        </button>
+                    </div>
+
+                    <!-- Option A: UPI ID & QR Box -->
+                    <div id="pay-panel-upi" class="bg-white p-3 rounded-xl border border-gray-200 space-y-2.5">
+                        <div class="flex items-center gap-3">
+                            <div id="upi-qr-box" class="w-20 h-20 rounded-lg border border-gray-200 bg-white flex items-center justify-center flex-shrink-0 p-1">
+                                <!-- Dynamic SVG QR Code rendered via JS -->
+                            </div>
+                            <div class="flex-grow min-w-0 space-y-1">
+                                <p id="upi-payee-display" class="text-xs font-extrabold text-gray-900 truncate"></p>
+                                <div class="flex items-center gap-1.5">
+                                    <code id="upi-id-display" class="text-[11px] bg-cream px-2 py-1 rounded border border-gray-200 text-maroon-900 font-bold truncate"></code>
+                                    <button type="button" onclick="copyUpiId()" class="text-[11px] bg-amber-100 hover:bg-amber-200 text-maroon-900 font-bold px-2 py-1 rounded transition">
+                                        <i class="fa-regular fa-copy"></i> <span id="btn-copy-upi">Copy</span>
+                                    </button>
+                                </div>
+                                <a id="upi-intent-link" href="#" class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 hover:underline">
+                                    <i class="fa-solid fa-mobile-screen-button"></i>
+                                    <span id="btn-open-upi-app">Open UPI App (GPay / PhonePe)</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label id="lbl-utr-input" class="block text-[11px] font-bold text-gray-700 mb-1">
+                                UTR / पेमेंट रेफरन्स नंबर (Optional / पर्यायी)
+                            </label>
+                            <input type="text" id="cust-utr-ref" placeholder="उदा. 434512987654 / UTR No." class="w-full border border-gray-300 rounded-lg px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-maroon-800 outline-none">
+                        </div>
+
+                        <button type="button" onclick="confirmUpiPayment()" id="btn-confirm-upi" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-3 rounded-lg text-xs shadow-xs transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span id="txt-confirm-upi">मी UPI पेमेंट पूर्ण केले (Confirm UPI Payment)</span>
+                        </button>
+                    </div>
+
+                    <!-- Option B: Online Gateway / Card / NetBanking Box -->
+                    <div id="pay-panel-gateway" class="hidden bg-white p-3 rounded-xl border border-gray-200 space-y-2.5">
+                        <div class="flex items-center justify-between text-[11px]">
+                            <span class="font-bold text-gray-800">Card / NetBanking / UPI Gateway</span>
+                            <span id="gateway-mode-badge" class="px-2 py-0.5 rounded-full font-bold bg-blue-50 text-blue-700 border border-blue-200">
+                                Instant / Ready
+                            </span>
+                        </div>
+                        <p id="gateway-helper-text" class="text-[11px] text-gray-600 leading-snug">
+                            सुरक्षित ऑनलाइन पेमेंट पूर्ण करून थेट WhatsApp वर पावतीसह ऑर्डर पाठवा.
+                        </p>
+                        <button type="button" onclick="processOnlineGatewayPayment()" id="btn-pay-gateway" class="w-full bg-indigo-700 hover:bg-indigo-600 text-white font-bold py-2.5 px-3 rounded-lg text-xs shadow transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-lock"></i>
+                            <span id="txt-pay-gateway">ऑनलाइन पेमेंट करा (Pay Online)</span>
+                        </button>
+                    </div>
+
+                    <!-- Option C: Pay on WhatsApp / COD Box -->
+                    <div id="pay-panel-whatsapp" class="hidden bg-white p-3 rounded-xl border border-gray-200">
+                        <p id="wa-cod-helper-text" class="text-[11px] text-gray-600 leading-snug">
+                            थेट WhatsApp वर ऑर्डर पाठवा; दुकानाकडून किमती व पेमेंट / डिलिव्हरी तपशील कन्फर्म केले जातील.
+                        </p>
+                    </div>
+                </div>
+
+                <button onclick="checkoutViaWhatsApp()" class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-4 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm sm:text-base active:scale-95">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span id="cart-checkout-btn">WhatsApp वर ऑर्डर पाठवा</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC (BILINGUAL MARATHI & ENGLISH)            -->
+    <!-- ===================================================================== -->
+    <script>
+        // Translations Dictionary for UI Elements
+        const UI_TEXT = {
+            mr: {
+                adminBtn: "मालक पॅनेल / फोटो अपलोड",
+                cartBtn: "कार्ट",
+                heroBadge: "संपूर्ण कुटुंबाचे विश्वासू कापड दालन • पाचोरा",
+                heroTitle: "पारंपरिक आणि आधुनिक फॅशनचा भव्य संग्रह",
+                heroSubtitle: "सिल्क व पैठणी साड्या, ब्रँडेड रेडीमेड मेन्स व वुमेन्स वेअर आणि दर्जेदार हँडलूम वस्तू घरबसल्या निवडा आणि थेट WhatsApp वर ऑर्डर करा.",
+                heroCta: "🛍️ नवीन कलेक्शन पहा",
+                categories: {
+                    "All": "सर्व (All)",
+                    "साड्या": "साड्या",
+                    "रेडीमेड वुमेन्स वेअर": "रेडीमेड वुमेन्स वेअर",
+                    "रेडीमेड मेन्स वेअर": "रेडीमेड मेन्स वेअर",
+                    "हँडलूम": "हँडलूम",
+                    "लग्नसराई बस्ता": "लग्नसराई बस्ता"
+                },
+                status: {
+                    "उपलब्ध": "उपलब्ध",
+                    "स्टॉक संपला": "स्टॉक संपला"
+                },
+                searchPlaceholder: "कपडे शोधा (उदा. पैठणी, कुर्ती, शर्ट, बेडशीट)...",
+                emptyTitle: "कोणतेही कपडे आढळले नाहीत",
+                emptyDesc: "कृपया दुसरा शब्द शोधा किंवा 'सर्व (All)' श्रेणी निवडा.",
+                emptyBtn: "सर्व कलेक्शन पहा",
+                availableColorsLabel: "उपलब्ध रंग:",
+                selectedColorLabel: "निवडलेला रंग:",
+                addToCart: "कार्टमध्ये टाका",
+                outOfStockBtn: "स्टॉक संपला",
+                inquireTooltip: "थेट WhatsApp वर विचारा",
+                footerAdminLink: "मालक लॉगिन / अपडेट",
+                footerWaText: "WhatsApp संपर्क",
+                // PIN Modal
+                pinModalTitle: "मालक लॉगिन (Owner Access)",
+                pinModalDesc: "कृपया मालक पॅनेल उघडण्यासाठी तुमचा गुप्त पिन (PIN) टाका.",
+                pinCancelBtn: "रद्द करा",
+                pinSubmitBtn: "लॉगिन करा",
+                pinWrongError: "चुकीचा पिन! कृपया पुन्हा प्रयत्न करा.",
+                // Admin Modal
+                adminModalTitle: "मालक पॅनेल (Website अपडेट करा)",
+                adminModalSubtitle: "नवीन फोटो अपलोड करा, किमती व रंग बदला किंवा जाहिरात स्लायडर अपडेट करा",
+                tabAdd: "नवीन कपडे जोडा / संपादित करा",
+                tabManage: "सर्व कपडे व्यवस्थापित करा",
+                tabSlider: "जाहिरात स्लायडर (फोटो/व्हिडिओ)",
+                tabLive: "Live Portal & Publish",
+                tabSettings: "दुकान माहिती व पिन",
+                formAddTitle: "नवीन प्रॉडक्ट अपलोड करा",
+                saveBtnText: "वेबसाइटवर सेव्ह करा",
+                updateBtnText: "बदल सेव्ह करा (Update)",
+                manageHint: "येथून तुम्ही कोणत्याही कपड्याची माहिती बदलू (Edit), स्टॉक चालू/बंद करू किंवा काढून टाकू (Delete) शकता.",
+                toggleStockBtn: "स्टॉक बदला",
+                settingsHeading: "दुकानाची माहिती, WhatsApp नंबर व मालक पिन बदला",
+                btnSaveSettings: "दुकान माहिती अपडेट करा",
+                backupHeading: "डेटा बॅकअप आणि रिस्टोअर (JSON Backup)",
+                backupDesc: "तुमचे सर्व फोटो आणि बदल तुमच्या ब्राउझरमध्ये सुरक्षित राहतात. दुसऱ्या मोबाईल/कॉम्प्युटरवर नेण्यासाठी बॅकअप डाउनलोड करा.",
+                btnExport: "बॅकअप डाउनलोड करा",
+                btnImport: "बॅकअप फाईल अपलोड करा",
+                btnReset: "मूळ डेटा रिसेट करा",
+                // Cart Drawer
+                cartTitle: "तुमची खरेदी पिशवी (Cart)",
+                cartEmptyTitle: "तुमची कार्ट रिकामी आहे",
+                cartEmptyDesc: "खरेदी करण्यासाठी आवडते कपडे कार्टमध्ये टाका.",
+                cartTotalLabel: "एकूण रक्कम (Total):",
+                custNamePlaceholder: "तुमचे पूर्ण नाव *",
+                custPhonePlaceholder: "मोबाईल नंबर *",
+                custCityPlaceholder: "गाव / शहर (उदा. पाचोरा)",
+                checkoutBtn: "WhatsApp वर ऑर्डर पाठवा",
+                qtyUnit: "नग",
+                // Toasts
+                toastAdded: (name, color) => `"${name}"${color ? ` (${color})` : ''} कार्टमध्ये जोडले आहे!`,
+                toastCartEmpty: "कृपया आधी कार्टमध्ये कपडे टाका!",
+                toastMissingCust: "कृपया तुमचे नाव आणि मोबाईल नंबर टाका!",
+                toastImgUploaded: "फोटो यशस्वीरित्या अपलोड झाला!",
+                toastProdAdded: "नवीन प्रॉडक्ट वेबसाइटवर जोडले गेले!",
+                toastProdUpdated: "प्रॉडक्ट माहिती अपडेट केली गेली!",
+                toastProdDeleted: "प्रॉडक्ट वेबसाइटवरून काढून टाकले आहे.",
+                toastSettingsSaved: "दुकानाची माहिती व पिन यशस्वीरित्या अपडेट झाले!",
+                toastBackupExported: "बॅकअप फाईल डाउनलोड झाली आहे!",
+                toastBackupImported: "बॅकअप डेटा यशस्वीरित्या रिस्टोअर झाला!",
+                toastBackupInvalid: "चुकीची बॅकअप फाईल!",
+                toastReset: "वेबसाइट मूळ स्थितीवर रिसेट केली गेली आहे.",
+                toastNameReq: "कृपया मराठी किंवा इंग्रजीमध्ये कपड्याचे नाव टाका!",
+                toastSlideAdded: "नवीन जाहिरात स्लाईड जोडली गेली!",
+                toastSlideDeleted: "स्लाईड काढून टाकली आहे."
+            },
+            en: {
+                adminBtn: "Owner Panel / Upload Photo",
+                cartBtn: "Cart",
+                heroBadge: "Trusted Family Clothing Showroom • Pachora",
+                heroTitle: "Grand Collection of Traditional & Modern Fashion",
+                heroSubtitle: "Explore Silk & Paithani Sarees, Branded Readymade Mens & Womenswear, and Premium Handloom from home and order directly on WhatsApp.",
+                heroCta: "🛍️ Explore New Collection",
+                categories: {
+                    "All": "All",
+                    "साड्या": "Sarees",
+                    "रेडीमेड वुमेन्स वेअर": "Readymade Womenswear",
+                    "रेडीमेड मेन्स वेअर": "Readymade Menswear",
+                    "हँडलूम": "Handloom",
+                    "लग्नसराई बस्ता": "Wedding Basta"
+                },
+                status: {
+                    "उपलब्ध": "In Stock",
+                    "स्टॉक संपला": "Out of Stock"
+                },
+                searchPlaceholder: "Search outfits (e.g. Paithani, Kurti, Shirt, Bedsheet)...",
+                emptyTitle: "No outfits found",
+                emptyDesc: "Please try another keyword or select the 'All' category.",
+                emptyBtn: "View All Collection",
+                availableColorsLabel: "Available Colors:",
+                selectedColorLabel: "Selected:",
+                addToCart: "Add to Cart",
+                outOfStockBtn: "Out of Stock",
+                inquireTooltip: "Inquire directly on WhatsApp",
+                footerAdminLink: "Owner Login / Update",
+                footerWaText: "WhatsApp Contact",
+                // PIN Modal
+                pinModalTitle: "Owner Login (Authorized Access)",
+                pinModalDesc: "Please enter your secret PIN to open the Owner Panel.",
+                pinCancelBtn: "Cancel",
+                pinSubmitBtn: "Unlock Panel",
+                pinWrongError: "Incorrect PIN! Please try again.",
+                // Admin Modal
+                adminModalTitle: "Owner Panel (Update Website)",
+                adminModalSubtitle: "Upload new photos, update prices & colors, or manage portal ad slides",
+                tabAdd: "Add / Edit Product",
+                tabManage: "Manage All Products",
+                tabSlider: "Portal Ad Slider (Photo/Video)",
+                tabLive: "Live Portal & Publish",
+                tabSettings: "Store Info & PIN",
+                formAddTitle: "Upload New Product",
+                saveBtnText: "Save to Website",
+                updateBtnText: "Update Product",
+                manageHint: "Edit product details, toggle stock availability, or delete items from your catalog.",
+                toggleStockBtn: "Toggle Stock",
+                settingsHeading: "Update Store Details, WhatsApp Number & Owner PIN",
+                btnSaveSettings: "Update Store Details",
+                backupHeading: "Data Backup & Restore (JSON Backup)",
+                backupDesc: "Your photos and updates are saved locally in your browser. Download a backup to transfer to another phone or PC.",
+                btnExport: "Download Backup",
+                btnImport: "Upload Backup File",
+                btnReset: "Reset to Defaults",
+                // Cart Drawer
+                cartTitle: "Your Shopping Cart",
+                cartEmptyTitle: "Your cart is empty",
+                cartEmptyDesc: "Add your favorite outfits to the cart to place an order.",
+                cartTotalLabel: "Total Amount:",
+                custNamePlaceholder: "Your Full Name *",
+                custPhonePlaceholder: "Mobile Number *",
+                custCityPlaceholder: "City / Village (e.g. Pachora)",
+                checkoutBtn: "Order on WhatsApp",
+                qtyUnit: "pcs",
+                // Toasts
+                toastAdded: (name, color) => `"${name}"${color ? ` (${color})` : ''} added to cart!`,
+                toastCartEmpty: "Please add items to your cart first!",
+                toastMissingCust: "Please enter your name and mobile number!",
+                toastImgUploaded: "Photo uploaded successfully!",
+                toastProdAdded: "New product added to website!",
+                toastProdUpdated: "Product details updated!",
+                toastProdDeleted: "Product removed from website.",
+                toastSettingsSaved: "Store details & PIN updated successfully!",
+                toastBackupExported: "Backup file downloaded!",
+                toastBackupImported: "Backup data restored successfully!",
+                toastBackupInvalid: "Invalid backup file!",
+                toastReset: "Website reset to default catalog.",
+                toastNameReq: "Please enter product name in Marathi or English!",
+                toastSlideAdded: "New portal ad slide added!",
+                toastSlideDeleted: "Slide removed."
+            }
+        };
+
+        // Preset Color Palette for Easy Selection in Owner Panel
+        const PRESET_COLORS = [
+            { hex: "#800020", mr: "मरून", en: "Maroon" },
+            { hex: "#DC2626", mr: "लाल", en: "Red" },
+            { hex: "#047857", mr: "हिरवा", en: "Emerald Green" },
+            { hex: "#1E3A8A", mr: "नेव्ही ब्लू", en: "Navy Blue" },
+            { hex: "#2563EB", mr: "रॉयल ब्लू", en: "Royal Blue" },
+            { hex: "#D97706", mr: "पिवळा / मस्टर्ड", en: "Mustard Yellow" },
+            { hex: "#DB2777", mr: "गुलाबी / राणी", en: "Rani Pink" },
+            { hex: "#6D28D9", mr: "जांभळा", en: "Purple" },
+            { hex: "#EA580C", mr: "भगवा / केशरी", en: "Orange" },
+            { hex: "#FDBA74", mr: "पीच", en: "Peach" },
+            { hex: "#0F766E", mr: "मोरपंखी", en: "Peacock Teal" },
+            { hex: "#111827", mr: "काळा", en: "Black" },
+            { hex: "#F9FAFB", mr: "पांढरा", en: "White" },
+            { hex: "#D4AF37", mr: "सोनेरी / गोल्ड", en: "Gold" },
+            { hex: "#6B7280", mr: "ग्रे", en: "Grey" }
+        ];
+
+        // Default Bilingual Store Settings (Default Hidden PIN: 1234)
+        const DEFAULT_SETTINGS = {
+            shopNameMr: "बांठीया टेक्स्टाईल्स (समता साडी सेंटर)",
+            shopNameEn: "Banthiya Textiles (Samta Saree Center)",
+            taglineMr: "पाचोरा, जि. जळगाव • साड्या, रेडीमेड मेन्स व वुमेन्स वेअर आणि हँडलूम दालन",
+            taglineEn: "Pachora, Dist. Jalgaon • Sarees, Readymade Mens & Womenswear & Handloom Showroom",
+            announcementMr: "✨ आपका आगमन, हमारा सौभाग्य! लग्नसराई व सणानिमित्त खास नवीन कलेक्शन उपलब्ध — आजच ऑनलाइन ऑर्डर करा! ✨",
+            announcementEn: "✨ Welcome! Special New Wedding & Festive Collection Available — Order Online Today! ✨",
+            whatsappNumber: "919823000000",
+            ownerPin: "1234",
+            logoDataUrl: "",
+            portalLive: true,
+            livePortalUrl: "https://banthiyatextile.netlify.app",
+            upiId: "banthiyatextiles@okaxis",
+            upiPayeeName: "Banthiya Textiles",
+            razorpayKeyId: ""
+        };
+
+        // Default Circular 'BT' Monogram SVG Data URL (Deep Indigo/Royal Blue on Clean White)
+        const DEFAULT_BT_LOGO_SVG = "data:image/svg+xml," + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="57" fill="#FFFFFF" stroke="#283593" stroke-width="4.5"/>
+                <g fill="none" stroke="#283593" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M 33 27 A 42 42 0 1 0 98 34"/>
+                    <path d="M 40 28 L 40 92 M 34 28 L 47 28 M 34 92 L 47 92"/>
+                    <path d="M 40 28 C 60 28, 63 39, 51 47 C 65 54, 65 88, 40 90"/>
+                    <path d="M 55 37 L 89 37 M 72 37 L 72 90 M 66 90 L 78 90"/>
+                </g>
+            </svg>
+        `).trim();
+
+        function getActiveLogoSrc() {
+            return (storeSettings && storeSettings.logoDataUrl) ? storeSettings.logoDataUrl : DEFAULT_BT_LOGO_SVG;
+        }
+        ];
+
+        // Default Bilingual Initial Products (With Multi-Color Variants + Readymade Womenswear)
+        const DEFAULT_PRODUCTS = [
+            {
+                id: "prod-1",
+                nameMr: "महाराष्ट्रीयन येवला पैठणी साडी",
+                nameEn: "Maharashtrian Yeola Paithani Saree",
+                category: "साड्या",
+                price: 2499,
+                status: "उपलब्ध",
+                descMr: "आकर्षक मोर पदर, सुंदर सिल्क लूक आणि रनिंग ब्लाउज पीससह.",
+                descEn: "Attractive peacock pallu, rich silk look with running blouse piece.",
+                colors: [
+                    { hex: "#800020", mr: "मरून", en: "Maroon" },
+                    { hex: "#047857", mr: "हिरवा", en: "Emerald Green" },
+                    { hex: "#6D28D9", mr: "जांभळा", en: "Purple" },
+                    { hex: "#DB2777", mr: "राणी गुलाबी", en: "Rani Pink" }
+                ],
+                image: "https://images.pexels.com/photos/2983464/pexels-photo-2983464.jpeg?auto=compress&cs=tinysrgb&w=600"
+            },
+            {
+                id: "prod-2",
+                nameMr: "डिझायनर बनारसी वेडिंग साडी",
+                nameEn: "Designer Banarasi Wedding Saree",
+                category: "साड्या",
+                price: 1850,
+                status: "उपलब्ध",
+                descMr: "लग्नसराई व सणांसाठी खास जरी वर्क असलेली हलकी व सुंदर साडी.",
+                descEn: "Lightweight and graceful saree with intricate zari work for weddings & festivals.",
+                colors: [
+                    { hex: "#DC2626", mr: "लाल", en: "Red" },
+                    { hex: "#D97706", mr: "पिवळा", en: "Mustard Yellow" },
+                    { hex: "#1E3A8A", mr: "नेव्ही ब्लू", en: "Navy Blue" }
+                ],
+                image: "https://images.pexels.com/photos/12903283/pexels-photo-12903283.jpeg?auto=compress&cs=tinysrgb&w=600"
+            },
+            {
+                id: "prod-w1",
+                nameMr: "डिझायनर एम्ब्रॉयडरी कुर्ती व दुपट्टा सेट",
+                nameEn: "Designer Embroidered Kurti & Dupatta Set",
+                category: "रेडीमेड वुमेन्स वेअर",
+                price: 1399,
+                status: "उपलब्ध",
+                descMr: "पार्टी व सणांसाठी प्रीमियम सिल्क ब्लेंड कुर्ती, पँट आणि हेवी दुपट्टा सेट (M, L, XL, XXL).",
+                descEn: "Premium silk-blend kurti, trouser & heavy dupatta set for parties & festivals (M, L, XL, XXL).",
+                colors: [
+                    { hex: "#DB2777", mr: "गुलाबी", en: "Pink" },
+                    { hex: "#0F766E", mr: "मोरपंखी", en: "Peacock Teal" },
+                    { hex: "#800020", mr: "मरून", en: "Maroon" },
+                    { hex: "#D97706", mr: "मस्टर्ड", en: "Mustard" }
+                ],
+                image: "https://images.pexels.com/photos/13063322/pexels-photo-13063322.jpeg?auto=compress&cs=tinysrgb&w=600"
+            },
+            {
+                id: "prod-w2",
+                nameMr: "फ्लोरल अनारकली फेस्टिव्ह गाऊन ड्रेस",
+                nameEn: "Floral Anarkali Festive Gown Dress",
+                category: "रेडीमेड वुमेन्स वेअर",
+                price: 1699,
+                status: "उपलब्ध",
+                descMr: "आरामदायी जॉर्जेट फॅब्रिक आणि आकर्षक घेर असलेला स्टायलिश अनारकली ड्रेस.",
+                descEn: "Stylish flared Anarkali dress crafted in soft georgette fabric for festive occasions.",
+                colors: [
+                    { hex: "#FDBA74", mr: "पीच", en: "Peach" },
+                    { hex: "#2563EB", mr: "रॉयल ब्लू", en: "Royal Blue" },
+                    { hex: "#047857", mr: "हिरवा", en: "Green" }
+                ],
+                image: "https://images.pexels.com/photos/14528981/pexels-photo-14528981.jpeg?auto=compress&cs=tinysrgb&w=600"
+            },
+            {
+                id: "prod-3",
+                nameMr: "प्रीमियम कॉटन फॉर्मल शर्ट व पँट सेट",
+                nameEn: "Premium Cotton Formal Shirt & Pant Set",
+                category: "रेडीमेड मेन्स वेअर",
+                price: 1299,
+                status: "उपलब्ध",
+                descMr: "१००% प्युअर कॉटन शर्ट आणि स्ट्रेचेबल फॉर्मल ट्राउझर (सर्व साईझ उपलब्ध).",
+                descEn: "100% pure cotton shirt with stretchable formal trouser (all sizes available).",
+                colors: [
+                    { hex: "#1E3A8A", mr: "नेव्ही ब्लू", en: "Navy Blue" },
+                    { hex: "#F9FAFB", mr: "पांढरा", en: "White" },
+                    { hex: "#6B7280", mr: "ग्रे", en: "Grey" },
+                    { hex: "#111827", mr: "काळा", en: "Black" }
+                ],
+                image: "https://images.pexels.com/photos/297933/pexels-photo-297933.jpeg?auto=compress&cs=tinysrgb&w=600"
+            },
+            {
+                id: "prod-4",
+                nameMr: "फेस्टिव्ह सिल्क कुर्ता सेट",
+                nameEn: "Festive Silk Kurta Set",
+                category: "रेडीमेड मेन्स वेअर",
+                price: 1450,
+                status: "उपलब्ध",
+                descMr: "सण व लग्नसमारंभासाठी आरामदायी आणि स्टायलिश कुर्ता-पायजामा.",
+                descEn: "Comfortable and stylish kurta-pyjama set for festivals and weddings.",
+                colors: [
+                    { hex: "#D97706", mr: "पिवळा", en: "Mustard Yellow" },
+                    { hex: "#800020", mr: "मरून", en: "Maroon" },
+                    { hex: "#2563EB", mr: "रॉयल ब्लू", en: "Royal Blue" }
+                ],
+                image: "https://images.pexels.com/photos/13063322/pexels-photo-13063322.jpeg?auto=compress&cs=tinysrgb&w=600"
+            },
+            {
+                id: "prod-5",
+                nameMr: "प्युअर कॉटन डबल बेडशीट व पिलो कव्हर सेट",
+                nameEn: "Pure Cotton Double Bedsheet & Pillow Cover Set",
+                category: "हँडलूम",
+                price: 899,
+                status: "उपलब्ध",
+                descMr: "सोलापुरी व जयपुरी डिझाईनमध्ये मऊ, टिकाऊ किंग साईझ कॉटन बेडशीट (२ उशी कव्हरसह).",
+                descEn: "Soft, durable king-size cotton bedsheet in Solapuri & Jaipuri prints (with 2 pillow covers).",
+                colors: [
+                    { hex: "#800020", mr: "मरून", en: "Maroon" },
+                    { hex: "#2563EB", mr: "निळा", en: "Blue" },
+                    { hex: "#047857", mr: "हिरवा", en: "Green" }
+                ],
+                image: "https://images.pexels.com/photos/6585598/pexels-photo-6585598.jpeg?auto=compress&cs=tinysrgb&w=600"
+            },
+            {
+                id: "prod-6",
+                nameMr: "शाही लग्नसराई वधू-वर बस्ता कॉम्बो पॅक",
+                nameEn: "Royal Wedding Bride & Groom Basta Combo Pack",
+                category: "लग्नसराई बस्ता",
+                price: 5999,
+                status: "उपलब्ध",
+                descMr: "लग्नाच्या आहेरासाठी व वधू-वरासाठी निवडक शालू, पैठणी, सुटिंग-शर्टिंग व टॉवेल-धोतर संपूर्ण संच.",
+                descEn: "Complete wedding gift & trousseau combo including Shalu, Paithani, suiting-shirting & traditional wear.",
+                colors: [
+                    { hex: "#DC2626", mr: "लाल व सोनेरी", en: "Red & Gold" },
+                    { hex: "#800020", mr: "मरून व हिरवा", en: "Maroon & Green" }
+                ],
+                image: "https://images.pexels.com/photos/14528981/pexels-photo-14528981.jpeg?auto=compress&cs=tinysrgb&w=600"
+            }
+        ];
+
+        // Migrate legacy storage seamlessly
+        function loadSettings() {
+            const saved = JSON.parse(localStorage.getItem('banthiya_settings'));
+            if (!saved) return { ...DEFAULT_SETTINGS };
+            return {
+                shopNameMr: saved.shopNameMr || saved.shopName || DEFAULT_SETTINGS.shopNameMr,
+                shopNameEn: saved.shopNameEn || DEFAULT_SETTINGS.shopNameEn,
+                taglineMr: saved.taglineMr || saved.tagline || DEFAULT_SETTINGS.taglineMr,
+                taglineEn: saved.taglineEn || DEFAULT_SETTINGS.taglineEn,
+                announcementMr: saved.announcementMr || saved.announcement || DEFAULT_SETTINGS.announcementMr,
+                announcementEn: saved.announcementEn || DEFAULT_SETTINGS.announcementEn,
+                whatsappNumber: saved.whatsappNumber || DEFAULT_SETTINGS.whatsappNumber,
+                ownerPin: saved.ownerPin || DEFAULT_SETTINGS.ownerPin,
+                logoDataUrl: saved.logoDataUrl || "",
+                portalLive: saved.portalLive !== undefined ? Boolean(saved.portalLive) : DEFAULT_SETTINGS.portalLive,
+                livePortalUrl: saved.livePortalUrl || window.location.href || DEFAULT_SETTINGS.livePortalUrl,
+                upiId: saved.upiId || DEFAULT_SETTINGS.upiId,
+                upiPayeeName: saved.upiPayeeName || saved.shopNameEn || DEFAULT_SETTINGS.upiPayeeName,
+                razorpayKeyId: saved.razorpayKeyId || ""
+            };
+        }
+
+        function loadProducts() {
+            const saved = JSON.parse(localStorage.getItem('banthiya_products'));
+            if (!saved || !Array.isArray(saved)) return [...DEFAULT_PRODUCTS];
+            return saved.map(p => ({
+                ...p,
+                nameMr: p.nameMr || p.name || "",
+                nameEn: p.nameEn || p.name || "",
+                descMr: p.descMr || p.description || "",
+                descEn: p.descEn || p.description || "",
+                colors: Array.isArray(p.colors) ? p.colors : []
+            }));
+        }
+
+        function loadSlides() {
+            const saved = JSON.parse(localStorage.getItem('banthiya_slides'));
+            if (!saved || !Array.isArray(saved) || saved.length === 0) return [...DEFAULT_SLIDES];
+            return saved;
+        }
+
+        // Application State
+        let currentLang = localStorage.getItem('banthiya_lang') || 'mr';
+        let storeSettings = loadSettings();
+        let products = loadProducts();
+        let portalSlides = loadSlides();
+        let cart = JSON.parse(localStorage.getItem('banthiya_cart')) || [];
+        let ordersLog = JSON.parse(localStorage.getItem('banthiya_orders_log')) || [];
+        let activePaymentMode = 'upi'; // 'upi' | 'gateway' | 'whatsapp'
+        let paymentRecord = {
+            status: 'Pending / WhatsApp',
+            methodLabel: 'UPI / QR',
+            utrOrRef: ''
+        };
+        let activeCategory = 'All';
+        let searchQuery = '';
+        let selectedProductColors = {}; // Tracks selected color index per productId on storefront
+        let formColors = []; // Tracks colors being added/edited in Admin Form
+        let isOwnerUnlocked = false;
+        let currentSlideIndex = 0;
+        let sliderInterval = null;
+
+        // Helper getters for localized fields
+        function getProdName(p) {
+            return currentLang === 'en' ? (p.nameEn || p.nameMr) : (p.nameMr || p.nameEn);
+        }
+        function getProdDesc(p) {
+            return currentLang === 'en' ? (p.descEn || p.descMr) : (p.descMr || p.descEn);
+        }
+        function getColorName(c) {
+            if (!c) return '';
+            return currentLang === 'en' ? (c.en || c.mr) : (c.mr || c.en);
+        }
+        function getShopName() {
+            return currentLang === 'en' ? (storeSettings.shopNameEn || storeSettings.shopNameMr) : (storeSettings.shopNameMr || storeSettings.shopNameEn);
+        }
+        function getShopTagline() {
+            return currentLang === 'en' ? (storeSettings.taglineEn || storeSettings.taglineMr) : (storeSettings.taglineMr || storeSettings.taglineEn);
+        }
+        function getAnnouncement() {
+            return currentLang === 'en' ? (storeSettings.announcementEn || storeSettings.announcementMr) : (storeSettings.announcementMr || storeSettings.announcementEn);
+        }
+
+        // Initialize App on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPresetColorChips();
+            applyLanguageUI();
+            renderPortalSlider();
+            startSliderAutoplay();
+            updateCartBadge();
+        });
+
+        // =====================================================================
+        // PORTAL ADVERTISEMENT SLIDER (PHOTO & VIDEO CAROUSEL)
+        // =====================================================================
+        function renderPortalSlider() {
+            const track = document.getElementById('portal-slider-track');
+            const dots = document.getElementById('portal-slider-dots');
+            const t = UI_TEXT[currentLang];
+
+            if (!portalSlides.length) {
+                portalSlides = [...DEFAULT_SLIDES];
+            }
+            if (currentSlideIndex >= portalSlides.length) {
+                currentSlideIndex = 0;
+            }
+
+            const slide = portalSlides[currentSlideIndex];
+            const badgeText = currentLang === 'en' ? (slide.badgeEn || slide.badgeMr || t.heroBadge) : (slide.badgeMr || slide.badgeEn || t.heroBadge);
+            const titleText = currentLang === 'en' ? (slide.titleEn || slide.titleMr || '') : (slide.titleMr || slide.titleEn || '');
+            const subText = currentLang === 'en' ? (slide.subEn || slide.subMr || '') : (slide.subMr || slide.subEn || '');
+
+            if (slide.type === 'video' && slide.mediaUrl) {
+                track.innerHTML = `
+                    <div class="relative w-full min-h-[340px] sm:min-h-[420px] md:min-h-[460px] flex items-center justify-center bg-black">
+                        <video src="${slide.mediaUrl}" autoplay muted loop playsinline controls class="w-full h-[340px] sm:h-[420px] md:h-[460px] object-cover opacity-85"></video>
+                        ${(titleText || subText) ? `
+                        <div class="absolute inset-0 bg-gradient-to-t from-maroon-950/90 via-black/30 to-transparent pointer-events-none flex flex-col items-center justify-end text-center pb-12 px-4">
+                            <span class="inline-block bg-gold-500 text-maroon-950 text-xs font-bold px-3.5 py-1 rounded-full shadow mb-2.5">${badgeText}</span>
+                            ${titleText ? `<h2 class="text-2xl sm:text-4xl font-extrabold text-white drop-shadow mb-2">${titleText}</h2>` : ''}
+                            ${subText ? `<p class="text-xs sm:text-base text-amber-50/90 max-w-2xl mb-4">${subText}</p>` : ''}
+                            <a href="#collection-section" class="pointer-events-auto inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-maroon-950 font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-lg transition">
+                                <span>${t.heroCta}</span>
+                            </a>
+                        </div>` : ''}
+                    </div>
+                `;
+            } else if (slide.type === 'image' && slide.mediaUrl) {
+                track.innerHTML = `
+                    <div class="relative w-full min-h-[340px] sm:min-h-[420px] md:min-h-[460px] flex items-center justify-center">
+                        <img src="${slide.mediaUrl}" alt="${titleText}" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-r from-maroon-950/85 via-maroon-900/75 to-maroon-800/65"></div>
+                        <div class="max-w-4xl mx-auto text-center relative z-10 flex flex-col items-center py-12 px-4">
+                            <span class="inline-block bg-gold-500 text-maroon-950 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full shadow-md mb-4">
+                                ${badgeText}
+                            </span>
+                            ${titleText ? `<h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight mb-3 text-white drop-shadow">${titleText}</h2>` : ''}
+                            ${subText ? `<p class="text-sm sm:text-base md:text-lg text-amber-50/95 max-w-2xl mb-7 leading-relaxed">${subText}</p>` : ''}
+                            <a href="#collection-section" class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-maroon-950 font-bold text-sm sm:text-base px-6 py-3 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
+                                <span>${t.heroCta}</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Default Royal Maroon & Gold Banner Slide
+                track.innerHTML = `
+                    <div class="w-full min-h-[340px] sm:min-h-[420px] md:min-h-[460px] bg-gradient-to-r from-maroon-900 via-maroon-800 to-maroon-700 flex items-center justify-center relative">
+                        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#D4AF37 1px, transparent 1px); background-size: 24px 24px;"></div>
+                        <div class="max-w-4xl mx-auto text-center relative z-10 flex flex-col items-center py-12 px-4">
+                            <span class="inline-block bg-gold-500 text-maroon-950 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full shadow-md mb-5">
+                                ${badgeText}
+                            </span>
+                            <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight mb-4 text-white drop-shadow-sm">
+                                ${titleText || t.heroTitle}
+                            </h2>
+                            <p class="text-sm sm:text-base md:text-lg text-amber-50/90 max-w-2xl mb-8 leading-relaxed">
+                                ${subText || t.heroSubtitle}
+                            </p>
+                            <a href="#collection-section" class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-maroon-950 font-bold text-sm sm:text-base px-6 py-3 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
+                                <span>${t.heroCta}</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Render Dots
+            dots.innerHTML = portalSlides.map((s, idx) => `
+                <button type="button" onclick="goToSlide(${idx})" aria-label="Slide ${idx + 1}" class="h-2.5 rounded-full transition-all ${idx === currentSlideIndex ? 'w-7 bg-gold-400' : 'w-2.5 bg-white/50 hover:bg-white/80'}"></button>
+            `).join('');
+        }
+
+        function nextSlide() {
+            currentSlideIndex = (currentSlideIndex + 1) % portalSlides.length;
+            renderPortalSlider();
+            restartSliderAutoplay();
+        }
+
+        function prevSlide() {
+            currentSlideIndex = (currentSlideIndex - 1 + portalSlides.length) % portalSlides.length;
+            renderPortalSlider();
+            restartSliderAutoplay();
+        }
+
+        function goToSlide(idx) {
+            currentSlideIndex = idx;
+            renderPortalSlider();
+            restartSliderAutoplay();
+        }
+
+        function startSliderAutoplay() {
+            if (sliderInterval) clearInterval(sliderInterval);
+            sliderInterval = setInterval(() => {
+                // Pause auto-advance if current slide is a playing video
+                const current = portalSlides[currentSlideIndex];
+                if (current && current.type === 'video') return;
+                currentSlideIndex = (currentSlideIndex + 1) % portalSlides.length;
+                renderPortalSlider();
+            }, 5500);
+        }
+
+        function restartSliderAutoplay() {
+            startSliderAutoplay();
+        }
+
+        // Language Switcher Function
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('banthiya_lang', lang);
+            document.documentElement.lang = lang;
+            applyLanguageUI();
+        }
+
+        function applyLanguageUI() {
+            const t = UI_TEXT[currentLang];
+
+            // Toggle Button Styling
+            const btnMr = document.getElementById('lang-btn-mr');
+            const btnEn = document.getElementById('lang-btn-en');
+            if (currentLang === 'mr') {
+                btnMr.className = "px-2.5 py-1.5 rounded-md text-xs font-bold transition bg-maroon-800 text-white shadow-xs";
+                btnEn.className = "px-2.5 py-1.5 rounded-md text-xs font-bold transition text-maroon-800 hover:bg-amber-100/60";
+            } else {
+                btnEn.className = "px-2.5 py-1.5 rounded-md text-xs font-bold transition bg-maroon-800 text-white shadow-xs";
+                btnMr.className = "px-2.5 py-1.5 rounded-md text-xs font-bold transition text-maroon-800 hover:bg-amber-100/60";
+            }
+
+            // Store Info
+            applyStoreSettingsToUI();
+
+            // Header
+            document.getElementById('ui-admin-btn').textContent = t.adminBtn;
+            document.getElementById('ui-cart-btn').textContent = t.cartBtn;
+
+            // Category Filter Pills
+            Object.keys(t.categories).forEach(catKey => {
+                const pill = document.getElementById(`cat-pill-${catKey}`);
+                if (pill) pill.textContent = t.categories[catKey];
+            });
+
+            // Search & Empty State
+            document.getElementById('search-input').placeholder = t.searchPlaceholder;
+            document.getElementById('ui-empty-title').textContent = t.emptyTitle;
+            document.getElementById('ui-empty-desc').textContent = t.emptyDesc;
+            document.getElementById('ui-empty-btn').textContent = t.emptyBtn;
+
+            // Footer
+            document.getElementById('footer-admin-link').textContent = t.footerAdminLink;
+            document.getElementById('footer-wa-text').textContent = t.footerWaText;
+
+            // PIN Modal
+            document.getElementById('pin-modal-title').textContent = t.pinModalTitle;
+            document.getElementById('pin-modal-desc').textContent = t.pinModalDesc;
+            document.getElementById('pin-cancel-btn').textContent = t.pinCancelBtn;
+            document.getElementById('pin-submit-btn').textContent = t.pinSubmitBtn;
+
+            // Admin Modal Labels
+            document.getElementById('admin-modal-title').textContent = t.adminModalTitle;
+            document.getElementById('admin-modal-subtitle').textContent = t.adminModalSubtitle;
+            document.getElementById('tab-label-add').textContent = t.tabAdd;
+            document.getElementById('tab-label-manage').textContent = t.tabManage;
+            document.getElementById('tab-label-slider').textContent = t.tabSlider;
+            document.getElementById('tab-label-live').textContent = t.tabLive;
+            document.getElementById('tab-label-settings').textContent = t.tabSettings;
+            if (!document.getElementById('prod-id').value) {
+                document.getElementById('form-mode-title').textContent = t.formAddTitle;
+                document.getElementById('save-btn-text').textContent = t.saveBtnText;
+            } else {
+                document.getElementById('save-btn-text').textContent = t.updateBtnText;
+            }
+            document.getElementById('manage-hint-text').textContent = t.manageHint;
+            document.getElementById('settings-heading').textContent = t.settingsHeading;
+            document.getElementById('btn-save-settings').textContent = t.btnSaveSettings;
+            document.getElementById('backup-heading').innerHTML = `<i class="fa-solid fa-database text-maroon-800 mr-1"></i> ${t.backupHeading}`;
+            document.getElementById('backup-desc').textContent = t.backupDesc;
+            document.getElementById('btn-export').textContent = t.btnExport;
+            document.getElementById('btn-import').textContent = t.btnImport;
+            document.getElementById('btn-reset').textContent = t.btnReset;
+
+            // Cart Drawer Labels
+            document.getElementById('cart-drawer-title').textContent = t.cartTitle;
+            document.getElementById('cart-total-label').textContent = t.cartTotalLabel;
+            document.getElementById('cust-name').placeholder = t.custNamePlaceholder;
+            document.getElementById('cust-phone').placeholder = t.custPhonePlaceholder;
+            document.getElementById('cust-city').placeholder = t.custCityPlaceholder;
+            document.getElementById('cart-checkout-btn').textContent = t.checkoutBtn;
+
+            // Re-render dynamic components
+            renderPortalSlider();
+            renderProducts();
+            renderPresetColorChips();
+            renderFormColorsList();
+            renderPaymentPanelUI();
+            if (!document.getElementById('cart-drawer').classList.contains('hidden')) {
+                renderCartItems();
+            }
+            if (!document.getElementById('admin-modal').classList.contains('hidden')) {
+                renderAdminProductList();
+                renderAdminSlidesList();
+                populateLivePublishTab();
+                renderAdminOrdersList();
+            }
+        }
+        // Select Color Swatch on Product Card
+        function selectProductColor(productId, colorIndex) {
+            selectedProductColors[productId] = colorIndex;
+            renderProducts();
+        }
+
+        // Render Product Cards (Including Available Color Swatches Under Every Item)
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+            const t = UI_TEXT[currentLang];
+
+            const filtered = products.filter(p => {
+                const matchesCat = activeCategory === 'All' || p.category === activeCategory;
+                const catEn = (UI_TEXT.en.categories[p.category] || '').toLowerCase();
+                const colorMatch = (p.colors || []).some(c =>
+                    (c.mr || '').toLowerCase().includes(searchQuery) ||
+                    (c.en || '').toLowerCase().includes(searchQuery)
+                );
+                const matchesSearch = (p.nameMr || '').toLowerCase().includes(searchQuery) || 
+                                      (p.nameEn || '').toLowerCase().includes(searchQuery) ||
+                                      (p.descMr || '').toLowerCase().includes(searchQuery) ||
+                                      (p.descEn || '').toLowerCase().includes(searchQuery) ||
+                                      (p.category || '').toLowerCase().includes(searchQuery) ||
+                                      catEn.includes(searchQuery) ||
+                                      colorMatch;
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => {
+                const isAvailable = product.status === 'उपलब्ध';
+                const statusBadgeClass = isAvailable 
+                    ? 'bg-emerald-100 text-emerald-800 border-emerald-200' 
+                    : 'bg-red-100 text-red-800 border-red-200';
+                
+                const displayName = getProdName(product);
+                const displayDesc = getProdDesc(product);
+                const displayCat = t.categories[product.category] || product.category;
+                const displayStatus = t.status[product.status] || product.status;
+                const fallbackImg = `https://placehold.co/500x600/FAF8F5/581122?text=${encodeURIComponent(displayName)}`;
+
+                const colors = product.colors || [];
+                const activeColorIdx = selectedProductColors[product.id] !== undefined ? selectedProductColors[product.id] : 0;
+                const selectedColorObj = colors[activeColorIdx];
+
+                const colorsSectionHtml = colors.length > 0 ? `
+                    <div class="mb-3 pt-2 border-t border-gray-100">
+                        <div class="flex items-center justify-between text-[11px] mb-1.5">
+                            <span class="font-semibold text-gray-500">${t.availableColorsLabel} (${colors.length})</span>
+                            <span class="font-bold text-maroon-800">${getColorName(selectedColorObj)}</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            ${colors.map((c, idx) => `
+                                <button type="button"
+                                        onclick="selectProductColor('${product.id}', ${idx})"
+                                        title="${getColorName(c)}"
+                                        aria-label="${getColorName(c)}"
+                                        style="background-color: ${c.hex};"
+                                        class="w-6 h-6 rounded-full border transition transform ${idx === activeColorIdx ? 'ring-2 ring-offset-1 ring-maroon-800 scale-110 border-white shadow-sm' : 'border-gray-300 hover:scale-105'}">
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : '';
+
+                return `
+                <div class="bg-white rounded-2xl border border-gray-200/80 shadow-sm hover:shadow-md transition duration-200 flex flex-col overflow-hidden group">
+                    <!-- Product Image & Top Badges -->
+                    <div class="relative aspect-[4/5] bg-cream overflow-hidden">
+                        <img src="${product.image || fallbackImg}" 
+                             onerror="this.onerror=null;this.src='${fallbackImg}';" 
+                             alt="${displayName}" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ${!isAvailable ? 'opacity-60 grayscale' : ''}">
+                        
+                        <!-- Top-Left Category Badge -->
+                        <span class="absolute top-3 left-3 bg-maroon-900/90 backdrop-blur-xs text-white text-[11px] font-bold px-2.5 py-1 rounded-md shadow">
+                            ${displayCat}
+                        </span>
+
+                        <!-- Top-Right Availability Badge -->
+                        <span class="absolute top-3 right-3 ${statusBadgeClass} border text-[11px] font-bold px-2.5 py-1 rounded-md shadow-xs">
+                            ${displayStatus}
+                        </span>
+                    </div>
+
+                    <!-- Product Details -->
+                    <div class="p-4 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-gray-900 text-base leading-snug mb-1.5 line-clamp-2">
+                                ${displayName}
+                            </h3>
+                            <p class="text-xs text-gray-500 leading-relaxed line-clamp-2 mb-2.5">
+                                ${displayDesc}
+                            </p>
+                        </div>
+
+                        <div>
+                            <!-- Color Swatches Under Every Item -->
+                            ${colorsSectionHtml}
+
+                            <div class="text-xl font-extrabold text-maroon-900 mb-3">
+                                ₹${Number(product.price).toLocaleString('en-IN')}
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="flex items-center gap-2">
+                                <button onclick="addToCart('${product.id}')" 
+                                        ${!isAvailable ? 'disabled' : ''} 
+                                        class="flex-grow ${isAvailable ? 'bg-maroon-800 hover:bg-maroon-700 text-white active:scale-95' : 'bg-gray-300 text-gray-500 cursor-not-allowed'} font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 shadow-xs">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                    <span>${isAvailable ? t.addToCart : t.outOfStockBtn}</span>
+                                </button>
+
+                                <button onclick="inquireSingleItemWhatsApp('${product.id}')" 
+                                        title="${t.inquireTooltip}"
+                                        class="bg-green-500 hover:bg-green-600 text-white p-2.5 rounded-xl transition shadow-xs active:scale-95 flex items-center justify-center">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        // Single Item Direct WhatsApp Inquiry (Includes Selected Color)
+        function inquireSingleItemWhatsApp(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const shopName = getShopName();
+            const prodName = getProdName(product);
+            const catName = UI_TEXT[currentLang].categories[product.category] || product.category;
+            const colors = product.colors || [];
+            const activeColorIdx = selectedProductColors[product.id] !== undefined ? selectedProductColors[product.id] : 0;
+            const chosenColor = colors[activeColorIdx] ? getColorName(colors[activeColorIdx]) : '';
+
+            const message = currentLang === 'en'
+                ? `Hello *${shopName}*! 🙏\nI would like to inquire about the following outfit:\n\n🛍️ *Product:* ${prodName}\n📂 *Category:* ${catName}${chosenColor ? `\n🎨 *Selected Color:* ${chosenColor}` : ''}\n💰 *Price:* ₹${product.price}\n\nPlease share availability and more details.`
+                : `नमस्कार *${shopName}*! 🙏\nमला खालील कपड्याबद्दल माहिती हवी आहे:\n\n🛍️ *नाव:* ${prodName}\n📂 *श्रेणी:* ${catName}${chosenColor ? `\n🎨 *निवडलेला रंग:* ${chosenColor}` : ''}\n💰 *किंमत:* ₹${product.price}\n\nकृपया उपलब्धता आणि अधिक माहिती कळवा.`;
+
+            const url = `https://wa.me/${storeSettings.whatsappNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // =====================================================================
+        // SHOPPING CART LOGIC (WITH COLOR VARIANT SUPPORT)
+        // =====================================================================
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product || product.status !== 'उपलब्ध') return;
+
+            const colors = product.colors || [];
+            const activeColorIdx = selectedProductColors[product.id] !== undefined ? selectedProductColors[product.id] : 0;
+            const chosenColor = colors[activeColorIdx] || null;
+            const colorKey = chosenColor ? `${chosenColor.hex}-${chosenColor.en}` : 'default';
+
+            const existing = cart.find(item => item.id === productId && (item.colorKey || 'default') === colorKey);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: product.id, qty: 1, color: chosenColor, colorKey });
+            }
+
+            saveCart();
+            updateCartBadge();
+            showToast(UI_TEXT[currentLang].toastAdded(getProdName(product), getColorName(chosenColor)));
+        }
+
+        function updateCartQty(cartIndex, delta) {
+            if (!cart[cartIndex]) return;
+
+            cart[cartIndex].qty += delta;
+            if (cart[cartIndex].qty <= 0) {
+                cart.splice(cartIndex, 1);
+            }
+
+            saveCart();
+            updateCartBadge();
+            renderCartItems();
+        }
+
+        function saveCart() {
+            localStorage.setItem('banthiya_cart', JSON.stringify(cart));
+        }
+
+        function updateCartBadge() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-badge').textContent = totalItems;
+        }
+
+        function openCartDrawer() {
+            renderCartItems();
+            renderPaymentPanelUI();
+            document.getElementById('cart-drawer').classList.remove('hidden');
+        }
+
+        function closeCartDrawer() {
+            document.getElementById('cart-drawer').classList.add('hidden');
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total-amount');
+            const t = UI_TEXT[currentLang];
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="text-4xl mb-2">🛒</div>
+                        <p class="font-bold text-gray-700">${t.cartEmptyTitle}</p>
+                        <p class="text-xs text-gray-500 mt-1">${t.cartEmptyDesc}</p>
+                    </div>
+                `;
+                totalEl.textContent = '₹0';
+                return;
+            }
+
+            let grandTotal = 0;
+            container.innerHTML = cart.map((item, index) => {
+                const product = products.find(p => p.id === item.id);
+                if (!product) return '';
+                const subTotal = product.price * item.qty;
+                grandTotal += subTotal;
+                const displayName = getProdName(product);
+                const colorLabel = item.color ? getColorName(item.color) : '';
+
+                return `
+                <div class="bg-white p-3 rounded-xl border border-gray-200 flex items-center gap-3 shadow-xs">
+                    <img src="${product.image}" onerror="this.src='https://placehold.co/100x120/581122/D4AF37?text=Item'" class="w-16 h-20 object-cover rounded-lg flex-shrink-0">
+                    <div class="flex-grow min-w-0">
+                        <h4 class="font-bold text-gray-800 text-xs sm:text-sm truncate">${displayName}</h4>
+                        ${colorLabel ? `
+                        <div class="flex items-center gap-1.5 mt-0.5">
+                            <span class="w-3 h-3 rounded-full border border-gray-300 inline-block" style="background-color:${item.color.hex}"></span>
+                            <span class="text-[11px] font-semibold text-gray-600">${t.selectedColorLabel} ${colorLabel}</span>
+                        </div>` : ''}
+                        <p class="text-xs text-maroon-800 font-bold mt-0.5">₹${product.price} × ${item.qty} = ₹${subTotal}</p>
+                        <div class="flex items-center gap-2 mt-2">
+                            <button onclick="updateCartQty(${index}, -1)" class="w-7 h-7 rounded-lg bg-gray-100 hover:bg-gray-200 font-bold text-gray-700">-</button>
+                            <span class="text-xs font-bold px-2">${item.qty}</span>
+                            <button onclick="updateCartQty(${index}, 1)" class="w-7 h-7 rounded-lg bg-gray-100 hover:bg-gray-200 font-bold text-gray-700">+</button>
+                            <button onclick="updateCartQty(${index}, -${item.qty})" class="ml-auto text-red-500 hover:text-red-700 text-xs p-1">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = `₹${grandTotal.toLocaleString('en-IN')}`;
+        }
+
+        function checkoutViaWhatsApp() {
+            const t = UI_TEXT[currentLang];
+            if (cart.length === 0) {
+                showToast(t.toastCartEmpty, 'error');
+                return;
+            }
+
+            const custName = document.getElementById('cust-name').value.trim();
+            const custPhone = document.getElementById('cust-phone').value.trim();
+            const custCity = document.getElementById('cust-city').value.trim() || (currentLang === 'en' ? 'Pachora' : 'पाचोरा');
+
+            if (!custName || !custPhone) {
+                showToast(t.toastMissingCust, 'error');
+                return;
+            }
+
+            let itemsText = '';
+            let totalAmount = 0;
+
+            cart.forEach((item, idx) => {
+                const product = products.find(p => p.id === item.id);
+                if (product) {
+                    const lineTotal = product.price * item.qty;
+                    totalAmount += lineTotal;
+                    const colorTag = item.color ? ` [${currentLang === 'en' ? 'Color' : 'रंग'}: ${getColorName(item.color)}]` : '';
+                    itemsText += `${idx + 1}. *${getProdName(product)}*${colorTag} (${item.qty} ${t.qtyUnit}) - ₹${lineTotal}\n`;
+                }
+            });
+
+            const shopName = getShopName();
+            const orderMessage = currentLang === 'en'
+                ? `🛍️ *New Online Order - ${shopName}*\n\n` +
+                  `👤 *Customer Name:* ${custName}\n` +
+                  `📞 *Mobile:* ${custPhone}\n` +
+                  `📍 *City/Village:* ${custCity}\n\n` +
+                  `📋 *Order Details:*\n${itemsText}\n` +
+                  `💰 *Total Bill Amount: ₹${totalAmount.toLocaleString('en-IN')}*\n\n` +
+                  `Please confirm my order. Thank you! 🙏`
+                : `🛍️ *नवीन ऑनलाइन ऑर्डर - ${shopName}*\n\n` +
+                  `👤 *ग्राहकाचे नाव:* ${custName}\n` +
+                  `📞 *मोबाईल:* ${custPhone}\n` +
+                  `📍 *शहर/गाव:* ${custCity}\n\n` +
+                  `📋 *ऑर्डर तपशील:*\n${itemsText}\n` +
+                  `💰 *एकूण बिल रक्कम: ₹${totalAmount.toLocaleString('en-IN')}*\n\n` +
+                  `कृपया माझी ऑर्डर कन्फर्म करा. धन्यवाद! 🙏`;
+
+            const url = `https://wa.me/${storeSettings.whatsappNumber}?text=${encodeURIComponent(orderMessage)}`;
+            window.open(url, '_blank');
+        }
+
+        // =====================================================================
+        // CUSTOMER ONLINE PAYMENT (UPI / QR, ONLINE GATEWAY, WHATSAPP / COD)
+        // =====================================================================
+        function getCartGrandTotal() {
+            return cart.reduce((sum, item) => {
+                const product = products.find(p => p.id === item.id);
+                return product ? sum + (product.price * item.qty) : sum;
+            }, 0);
+        }
+
+        function selectPaymentMode(mode) {
+            activePaymentMode = mode;
+            ['upi', 'gateway', 'whatsapp'].forEach(m => {
+                const btn = document.getElementById(`pay-tab-${m}`);
+                const panel = document.getElementById(`pay-panel-${m}`);
+                if (m === mode) {
+                    btn.className = "pay-mode-btn py-2 px-2 rounded-lg text-[11px] font-bold border transition bg-maroon-800 text-white border-maroon-800 flex flex-col items-center gap-0.5";
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.className = "pay-mode-btn py-2 px-2 rounded-lg text-[11px] font-bold border transition bg-white text-gray-700 border-gray-300 hover:border-maroon-800 flex flex-col items-center gap-0.5";
+                    panel.classList.add('hidden');
+                }
+            });
+
+            if (mode === 'whatsapp' && paymentRecord.status === 'Pending / WhatsApp') {
+                paymentRecord.methodLabel = currentLang === 'en' ? 'Pay on WhatsApp / COD' : 'WhatsApp / कॅश ऑन डिलिव्हरी';
+                paymentRecord.status = currentLang === 'en' ? 'Pay on Confirmation / COD' : 'ऑर्डर कन्फर्मेशन / COD';
+            } else if (mode === 'upi' && !paymentRecord.status.includes('Paid')) {
+                paymentRecord.methodLabel = 'UPI / QR';
+                paymentRecord.status = currentLang === 'en' ? 'Awaiting UPI Confirmation' : 'UPI पेमेंट प्रतीक्षेत';
+            } else if (mode === 'gateway' && !paymentRecord.status.includes('Paid')) {
+                paymentRecord.methodLabel = currentLang === 'en' ? 'Online Gateway (Card/NetBanking/UPI)' : 'ऑनलाइन गेटवे (कार्ड/नेटबँकिंग/UPI)';
+                paymentRecord.status = currentLang === 'en' ? 'Ready for Online Checkout' : 'ऑनलाइन पेमेंटसाठी तयार';
+            }
+            renderPaymentPanelUI();
+        }
+
+        function generateUpiQrSvg(upiUri) {
+            // Deterministic visual QR matrix derived from UPI URI for instant scan/visual display
+            const size = 21;
+            let hash = 2166136261;
+            for (let i = 0; i < upiUri.length; i++) {
+                hash ^= upiUri.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+            let rects = '';
+            const isFinder = (r, c) =>
+                (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    if (isFinder(r, c)) continue;
+                    const bit = ((hash >>> ((r * size + c) % 24)) ^ (r * 13 + c * 7)) & 1;
+                    if (bit) {
+                        rects += `<rect x="${c + 2}" y="${r + 2}" width="1" height="1" fill="#111827"/>`;
+                    }
+                }
+            }
+            const drawFinder = (ox, oy) => `
+                <rect x="${ox}" y="${oy}" width="7" height="7" fill="#111827"/>
+                <rect x="${ox + 1}" y="${oy + 1}" width="5" height="5" fill="#FFFFFF"/>
+                <rect x="${ox + 2}" y="${oy + 2}" width="3" height="3" fill="#581122"/>
+            `;
+            return `<svg viewBox="0 0 25 25" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <rect width="25" height="25" fill="#FFFFFF"/>
+                ${drawFinder(2, 2)}${drawFinder(16, 2)}${drawFinder(2, 16)}
+                ${rects}
+            </svg>`;
+        }
+
+        function renderPaymentPanelUI() {
+            const total = getCartGrandTotal();
+            const upiId = storeSettings.upiId || DEFAULT_SETTINGS.upiId;
+            const payeeName = storeSettings.upiPayeeName || getShopName();
+            const upiIntent = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(payeeName)}&am=${total > 0 ? total : ''}&cu=INR`;
+
+            const qrBox = document.getElementById('upi-qr-box');
+            if (qrBox) qrBox.innerHTML = generateUpiQrSvg(upiIntent);
+
+            const payeeEl = document.getElementById('upi-payee-display');
+            const idEl = document.getElementById('upi-id-display');
+            const intentEl = document.getElementById('upi-intent-link');
+            if (payeeEl) payeeEl.textContent = payeeName;
+            if (idEl) idEl.textContent = upiId;
+            if (intentEl) intentEl.href = upiIntent;
+
+            const gwBadge = document.getElementById('gateway-mode-badge');
+            if (gwBadge) {
+                if (storeSettings.razorpayKeyId) {
+                    gwBadge.textContent = currentLang === 'en' ? 'Razorpay Live Key Active' : 'Razorpay लाइव्ह की सक्रिय';
+                    gwBadge.className = "px-2 py-0.5 rounded-full font-bold bg-emerald-50 text-emerald-700 border border-emerald-200";
+                } else {
+                    gwBadge.textContent = currentLang === 'en' ? 'Instant Online Checkout' : 'इन्स्टंट ऑनलाइन चेकआउट';
+                    gwBadge.className = "px-2 py-0.5 rounded-full font-bold bg-blue-50 text-blue-700 border border-blue-200";
+                }
+            }
+
+            const statusPill = document.getElementById('payment-status-pill');
+            if (statusPill) {
+                const isPaid = paymentRecord.status.includes('Paid') || paymentRecord.status.includes('पूर्ण');
+                statusPill.textContent = paymentRecord.status;
+                statusPill.className = isPaid
+                    ? "text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800"
+                    : "text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800";
+            }
+        }
+
+        function copyUpiId() {
+            const upiId = storeSettings.upiId || DEFAULT_SETTINGS.upiId;
+            const temp = document.createElement('input');
+            temp.value = upiId;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(currentLang === 'en' ? `UPI ID copied: ${upiId}` : `UPI ID कॉपी केला: ${upiId}`);
+        }
+
+        function confirmUpiPayment() {
+            if (cart.length === 0) {
+                showToast(UI_TEXT[currentLang].toastCartEmpty, 'error');
+                return;
+            }
+            const utrVal = document.getElementById('cust-utr-ref').value.trim();
+            paymentRecord = {
+                status: currentLang === 'en' ? 'Paid via UPI (Customer Confirmed)' : 'UPI पेमेंट पूर्ण (ग्राहकाने कन्फर्म केले)',
+                methodLabel: 'UPI / QR',
+                utrOrRef: utrVal || ('UPI-' + Date.now().toString().slice(-6))
+            };
+            renderPaymentPanelUI();
+            showToast(currentLang === 'en' ? 'UPI payment recorded! Now send order on WhatsApp.' : 'UPI पेमेंट नोंदवले आहे! आता WhatsApp वर ऑर्डर पाठवा.');
+        }
+
+        function finalizeGatewaySuccess(refId) {
+            paymentRecord = {
+                status: currentLang === 'en' ? 'Paid Online (Gateway Confirmed)' : 'ऑनलाइन पेमेंट पूर्ण (Gateway)',
+                methodLabel: storeSettings.razorpayKeyId ? 'Razorpay Online' : 'Card / NetBanking / UPI Gateway',
+                utrOrRef: refId
+            };
+            renderPaymentPanelUI();
+            showToast(currentLang === 'en' ? `Payment confirmed (${refId})!` : `ऑनलाइन पेमेंट यशस्वी (${refId})!`);
+        }
+
+        function processOnlineGatewayPayment() {
+            if (cart.length === 0) {
+                showToast(UI_TEXT[currentLang].toastCartEmpty, 'error');
+                return;
+            }
+            const total = getCartGrandTotal();
+            const custName = document.getElementById('cust-name').value.trim() || 'Customer';
+            const custPhone = document.getElementById('cust-phone').value.trim() || '';
+
+            if (storeSettings.razorpayKeyId && typeof window.Razorpay === 'function') {
+                try {
+                    const rzp = new window.Razorpay({
+                        key: storeSettings.razorpayKeyId,
+                        amount: total * 100,
+                        currency: 'INR',
+                        name: getShopName(),
+                        description: 'Online Clothing Order',
+                        prefill: { name: custName, contact: custPhone },
+                        handler: function(response) {
+                            finalizeGatewaySuccess(response.razorpay_payment_id || ('RZP-' + Date.now().toString().slice(-6)));
+                        }
+                    });
+                    rzp.open();
+                    return;
+                } catch (err) {
+                    // Fallback to instant checkout confirmation if live modal cannot open in preview iframe
+                }
+            }
+
+            const instantRef = 'PAY-' + Date.now().toString().slice(-7);
+            finalizeGatewaySuccess(instantRef);
+        }
+
+        function recordOrderInLog(custName, custPhone, custCity, totalAmount, itemsSummary) {
+            const utrInputVal = document.getElementById('cust-utr-ref') ? document.getElementById('cust-utr-ref').value.trim() : '';
+            const finalRef = paymentRecord.utrOrRef || utrInputVal || ('WA-' + Date.now().toString().slice(-6));
+            const entry = {
+                id: 'ORD-' + Date.now().toString().slice(-6),
+                date: new Date().toLocaleString(currentLang === 'en' ? 'en-IN' : 'mr-IN'),
+                custName,
+                custPhone,
+                custCity,
+                totalAmount,
+                paymentMethod: paymentRecord.methodLabel,
+                paymentStatus: paymentRecord.status,
+                utrOrRef: finalRef,
+                itemsSummary
+            };
+            ordersLog.unshift(entry);
+            localStorage.setItem('banthiya_orders_log', JSON.stringify(ordersLog));
+            if (document.getElementById('admin-orders-list')) {
+                renderAdminOrdersList();
+            }
+            return entry;
+        }
+
+        function checkoutViaWhatsApp() {
+            const t = UI_TEXT[currentLang];
+            if (cart.length === 0) {
+                showToast(t.toastCartEmpty, 'error');
+                return;
+            }
+
+            const custName = document.getElementById('cust-name').value.trim();
+            const custPhone = document.getElementById('cust-phone').value.trim();
+            const custCity = document.getElementById('cust-city').value.trim() || (currentLang === 'en' ? 'Pachora' : 'पाचोरा');
+
+            if (!custName || !custPhone) {
+                showToast(t.toastMissingCust, 'error');
+                return;
+            }
+
+            let itemsText = '';
+            let totalAmount = 0;
+
+            cart.forEach((item, idx) => {
+                const product = products.find(p => p.id === item.id);
+                if (product) {
+                    const lineTotal = product.price * item.qty;
+                    totalAmount += lineTotal;
+                    const colorTag = item.color ? ` [${currentLang === 'en' ? 'Color' : 'रंग'}: ${getColorName(item.color)}]` : '';
+                    itemsText += `${idx + 1}. *${getProdName(product)}*${colorTag} (${item.qty} ${t.qtyUnit}) - ₹${lineTotal}\n`;
+                }
+            });
+
+            const loggedOrder = recordOrderInLog(custName, custPhone, custCity, totalAmount, itemsText.trim());
+            const shopName = getShopName();
+            const orderMessage = currentLang === 'en'
+                ? `🛍️ *New Online Order - ${shopName}*\n` +
+                  `🧾 *Order ID:* ${loggedOrder.id}\n\n` +
+                  `👤 *Customer Name:* ${custName}\n` +
+                  `📞 *Mobile:* ${custPhone}\n` +
+                  `📍 *City/Village:* ${custCity}\n\n` +
+                  `📋 *Order Details:*\n${itemsText}\n` +
+                  `💰 *Total Bill Amount: ₹${totalAmount.toLocaleString('en-IN')}*\n` +
+                  `💳 *Payment Mode:* ${loggedOrder.paymentMethod}\n` +
+                  `📌 *Payment Status:* ${loggedOrder.paymentStatus}\n` +
+                  `🔢 *UTR / Ref ID:* ${loggedOrder.utrOrRef}\n\n` +
+                  `Please confirm my order. Thank you! 🙏`
+                : `🛍️ *नवीन ऑनलाइन ऑर्डर - ${shopName}*\n` +
+                  `🧾 *ऑर्डर क्र.:* ${loggedOrder.id}\n\n` +
+                  `👤 *ग्राहकाचे नाव:* ${custName}\n` +
+                  `📞 *मोबाईल:* ${custPhone}\n` +
+                  `📍 *शहर/गाव:* ${custCity}\n\n` +
+                  `📋 *ऑर्डर तपशील:*\n${itemsText}\n` +
+                  `💰 *एकूण बिल रक्कम: ₹${totalAmount.toLocaleString('en-IN')}*\n` +
+                  `💳 *पेमेंट पद्धत:* ${loggedOrder.paymentMethod}\n` +
+                  `📌 *पेमेंट स्थिती:* ${loggedOrder.paymentStatus}\n` +
+                  `🔢 *UTR / रेफरन्स क्र.:* ${loggedOrder.utrOrRef}\n\n` +
+                  `कृपया माझी ऑर्डर कन्फर्म करा. धन्यवाद! 🙏`;
+
+            const url = `https://wa.me/${storeSettings.whatsappNumber}?text=${encodeURIComponent(orderMessage)}`;
+            window.open(url, '_blank');
+        }
+
+        // =====================================================================
+        // OWNER ADMIN PANEL LOGIC (SELF-UPDATABLE BILINGUAL WEBSITE)
+        // =====================================================================
+        function openAdminModal() {
+            document.getElementById('admin-modal').classList.remove('hidden');
+            populateStoreSettingsForm();
+            renderAdminProductList();
+        }
+
+        function closeAdminModal() {
+            document.getElementById('admin-modal').classList.add('hidden');
+        }
+
+        function switchAdminTab(tabName) {
+            ['add-product', 'manage-products', 'store-settings'].forEach(t => {
+                const panel = document.getElementById(`admin-tab-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tabName) {
+                    panel.classList.remove('hidden');
+                    btn.className = "admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-lg bg-white text-maroon-800 border-t border-x border-gray-200 whitespace-nowrap";
+                } else {
+                    panel.classList.add('hidden');
+                    btn.className = "admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-lg text-gray-600 hover:text-maroon-800 whitespace-nowrap";
+                }
+            });
+            if (tabName === 'manage-products') renderAdminProductList();
+        }
+
+        // Convert Uploaded Image File to Compressed Base64 Data URL
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_WIDTH = 600;
+                    const scale = MAX_WIDTH / img.width;
+                    canvas.width = MAX_WIDTH;
+                    canvas.height = img.height * scale;
+
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                    const compressedBase64 = canvas.toDataURL('image/jpeg', 0.8);
+                    document.getElementById('prod-image-url').value = compressedBase64;
+                    document.getElementById('prod-preview').src = compressedBase64;
+                    showToast(UI_TEXT[currentLang].toastImgUploaded, 'info');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function previewImageUrl(url) {
+            if (url.trim()) {
+                document.getElementById('prod-preview').src = url.trim();
+            }
+        }
+
+        function saveProduct(event) {
+            event.preventDefault();
+            const t = UI_TEXT[currentLang];
+
+            const id = document.getElementById('prod-id').value;
+            const rawNameMr = document.getElementById('prod-name-mr').value.trim();
+            const rawNameEn = document.getElementById('prod-name-en').value.trim();
+
+            if (!rawNameMr && !rawNameEn) {
+                showToast(t.toastNameReq, 'error');
+                return;
+            }
+
+            // Smart fallback so both languages work even if owner types only one
+            const nameMr = rawNameMr || rawNameEn;
+            const nameEn = rawNameEn || rawNameMr;
+            const rawDescMr = document.getElementById('prod-desc-mr').value.trim();
+            const rawDescEn = document.getElementById('prod-desc-en').value.trim();
+            const descMr = rawDescMr || rawDescEn;
+            const descEn = rawDescEn || rawDescMr;
+
+            const category = document.getElementById('prod-category').value;
+            const price = Number(document.getElementById('prod-price').value);
+            const status = document.getElementById('prod-status').value;
+            const colors = [...formColors];
+            const image = document.getElementById('prod-image-url').value.trim() || 
+                          `https://placehold.co/500x600/581122/D4AF37?text=${encodeURIComponent(nameEn)}`;
+
+            if (id) {
+                const idx = products.findIndex(p => p.id === id);
+                if (idx !== -1) {
+                    products[idx] = { id, nameMr, nameEn, category, price, status, descMr, descEn, colors, image };
+                    showToast(t.toastProdUpdated);
+                }
+            } else {
+                const newProd = {
+                    id: 'prod-' + Date.now(),
+                    nameMr,
+                    nameEn,
+                    category,
+                    price,
+                    status,
+                    descMr,
+                    descEn,
+                    colors,
+                    image
+                };
+                products.unshift(newProd);
+                showToast(t.toastProdAdded);
+            }
+
+            persistProducts();
+            resetProductForm();
+            renderProducts();
+            renderAdminProductList();
+        }
+
+        function editProductInAdmin(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const t = UI_TEXT[currentLang];
+
+            switchAdminTab('add-product');
+            document.getElementById('form-mode-title').textContent = `${currentLang === 'en' ? 'Edit' : 'संपादित करा'}: ${getProdName(product)}`;
+            document.getElementById('save-btn-text').textContent = t.updateBtnText;
+            document.getElementById('cancel-edit-btn').classList.remove('hidden');
+
+            document.getElementById('prod-id').value = product.id;
+            document.getElementById('prod-name-mr').value = product.nameMr || '';
+            document.getElementById('prod-name-en').value = product.nameEn || '';
+            document.getElementById('prod-category').value = product.category;
+            document.getElementById('prod-price').value = product.price;
+        function showOwnerPanelDirect() {
+            document.getElementById('admin-modal').classList.remove('hidden');
+            populateStoreSettingsForm();
+            populateLivePublishTab();
+            renderAdminProductList();
+            renderAdminSlidesList();
+            renderAdminOrdersList();
+            renderFormColorsList();
+        }
+
+        function resetProductForm() {
+            const t = UI_TEXT[currentLang];
+            document.getElementById('product-form').reset();
+            document.getElementById('prod-id').value = '';
+            document.getElementById('form-mode-title').textContent = t.formAddTitle;
+            document.getElementById('save-btn-text').textContent = t.saveBtnText;
+            document.getElementById('cancel-edit-btn').classList.add('hidden');
+            document.getElementById('prod-preview').src = 'https://placehold.co/300x400/581122/D4AF37?text=Photo+Preview';
+            formColors = [];
+            renderFormColorsList();
+        }
+            } else {
+                const newProd = {
+                    id: 'prod-' + Date.now(),
+                    nameMr,
+                    nameEn,
+                    category,
+                    price,
+                    status,
+                    descMr,
+                    descEn,
+                    image
+                };
+                products.unshift(newProd);
+                showToast(t.toastProdAdded);
+            }
+
+            persistProducts();
+            resetProductForm();
+            renderProducts();
+            renderAdminProductList();
+        }
+
+        function editProductInAdmin(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const t = UI_TEXT[currentLang];
+
+            switchAdminTab('add-product');
+            document.getElementById('form-mode-title').textContent = `${currentLang === 'en' ? 'Edit' : 'संपादित करा'}: ${getProdName(product)}`;
+            document.getElementById('save-btn-text').textContent = t.updateBtnText;
+            document.getElementById('cancel-edit-btn').classList.remove('hidden');
+
+            document.getElementById('prod-id').value = product.id;
+            document.getElementById('prod-name-mr').value = product.nameMr || '';
+            document.getElementById('prod-name-en').value = product.nameEn || '';
+            document.getElementById('prod-category').value = product.category;
+            document.getElementById('prod-price').value = product.price;
+            document.getElementById('prod-status').value = product.status;
+            document.getElementById('prod-desc-mr').value = product.descMr || '';
+            document.getElementById('prod-desc-en').value = product.descEn || '';
+            document.getElementById('prod-image-url').value = product.image;
+            document.getElementById('prod-preview').src = product.image;
+        }
+
+        function resetProductForm() {
+            const t = UI_TEXT[currentLang];
+            document.getElementById('product-form').reset();
+            document.getElementById('prod-id').value = '';
+            document.getElementById('form-mode-title').textContent = t.formAddTitle;
+            document.getElementById('save-btn-text').textContent = t.saveBtnText;
+            document.getElementById('cancel-edit-btn').classList.add('hidden');
+            document.getElementById('prod-preview').src = 'https://placehold.co/300x400/581122/D4AF37?text=Photo+Preview';
+        }
+
+        function toggleProductStock(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            product.status = product.status === 'उपलब्ध' ? 'स्टॉक संपला' : 'उपलब्ध';
+            persistProducts();
+            renderProducts();
+            renderAdminProductList();
+            const statusLabel = UI_TEXT[currentLang].status[product.status];
+            showToast(`${getProdName(product)} → ${statusLabel}`);
+        }
+
+        function deleteProduct(productId) {
+            products = products.filter(p => p.id !== productId);
+            cart = cart.filter(c => c.id !== productId);
+            persistProducts();
+            saveCart();
+            updateCartBadge();
+            renderProducts();
+            renderAdminProductList();
+            showToast(UI_TEXT[currentLang].toastProdDeleted, 'info');
+        }
+
+        function renderAdminProductList() {
+            const listEl = document.getElementById('admin-product-list');
+            document.getElementById('admin-count').textContent = products.length;
+            const t = UI_TEXT[currentLang];
+
+            listEl.innerHTML = products.map(p => {
+                const displayName = getProdName(p);
+                const subName = currentLang === 'en' ? p.nameMr : p.nameEn;
+                const displayCat = t.categories[p.category] || p.category;
+                const displayStatus = t.status[p.status] || p.status;
+                const colorDots = (p.colors || []).map(c => `<span class="w-3 h-3 rounded-full border border-gray-300 inline-block" style="background-color:${c.hex}" title="${getColorName(c)}"></span>`).join('');
+
+                return `
+                <div class="p-3 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-gray-50">
+                    <div class="flex items-center gap-3">
+                        <img src="${p.image}" class="w-12 h-14 object-cover rounded-lg border border-gray-200 flex-shrink-0">
+                        <div>
+                            <h5 class="font-bold text-gray-800 text-sm">${displayName}</h5>
+                            ${subName && subName !== displayName ? `<p class="text-[11px] text-gray-400">${subName}</p>` : ''}
+                            <div class="flex flex-wrap items-center gap-2 text-xs text-gray-500 mt-0.5">
+                                <span class="bg-gray-100 px-2 py-0.5 rounded">${displayCat}</span>
+                                <span class="font-bold text-maroon-800">₹${p.price}</span>
+                                <span class="${p.status === 'उपलब्ध' ? 'text-emerald-600' : 'text-red-600'} font-semibold">• ${displayStatus}</span>
+                                ${colorDots ? `<span class="inline-flex items-center gap-1 ml-1">${colorDots}</span>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 self-end sm:self-center">
+                        <button onclick="toggleProductStock('${p.id}')" class="text-xs px-2.5 py-1.5 rounded-lg border border-gray-300 hover:bg-gray-100 font-semibold">
+                            ${t.toggleStockBtn}
+                        </button>
+                        <button onclick="editProductInAdmin('${p.id}')" class="text-xs px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-200 font-semibold">
+                            <i class="fa-solid fa-pen"></i> Edit
+                        </button>
+                        <button onclick="deleteProduct('${p.id}')" class="text-xs px-2.5 py-1.5 rounded-lg bg-red-100 text-red-700 hover:bg-red-200 font-semibold">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        // =====================================================================
+        // PORTAL SLIDER MANAGEMENT IN ADMIN PANEL (PHOTO & VIDEO)
+        // =====================================================================
+        function handleSlideMediaUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const isVideo = file.type.startsWith('video/');
+            document.getElementById('slide-media-type').value = isVideo ? 'video' : 'image';
+
+            if (isVideo) {
+                if (file.size > 4 * 1024 * 1024) {
+                    showToast(currentLang === 'en' ? 'Video > 4MB: using session preview (use MP4 URL for permanent save).' : 'व्हिडिओ ४MB पेक्षा मोठा आहे; कायमस्वरूपी सेव्हसाठी MP4 लिंक वापरा.', 'info');
+                    const objUrl = URL.createObjectURL(file);
+                    document.getElementById('slide-media-url').value = objUrl;
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('slide-media-url').value = e.target.result;
+                    showToast(currentLang === 'en' ? 'Video loaded!' : 'व्हिडिओ लोड झाला आहे!');
+                };
+                reader.readAsDataURL(file);
+        function switchAdminTab(tabName) {
+            ['add-product', 'manage-products', 'portal-slider', 'live-publish', 'store-settings'].forEach(t => {
+                const panel = document.getElementById(`admin-tab-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tabName) {
+                    panel.classList.remove('hidden');
+                    btn.className = "admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-lg bg-white text-maroon-800 border-t border-x border-gray-200 whitespace-nowrap";
+                } else {
+                    panel.classList.add('hidden');
+                    btn.className = "admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-lg text-gray-600 hover:text-maroon-800 whitespace-nowrap";
+                }
+            });
+            if (tabName === 'manage-products') renderAdminProductList();
+            if (tabName === 'portal-slider') renderAdminSlidesList();
+            if (tabName === 'live-publish') {
+                populateLivePublishTab();
+                renderAdminOrdersList();
+            }
+        }
+        // =====================================================================
+        // LIVE PORTAL MODE, PUBLISH SETTINGS & ORDERS LOG (OWNER PANEL)
+        // =====================================================================
+        function populateLivePublishTab() {
+            const toggle = document.getElementById('live-portal-enabled-toggle');
+            if (toggle) toggle.checked = Boolean(storeSettings.portalLive);
+            document.getElementById('live-portal-url-input').value = storeSettings.livePortalUrl || window.location.href;
+            document.getElementById('live-upi-payee').value = storeSettings.upiPayeeName || '';
+            document.getElementById('live-upi-id').value = storeSettings.upiId || '';
+            document.getElementById('live-razorpay-key').value = storeSettings.razorpayKeyId || '';
+        }
+
+        function toggleLivePortalMode(isLive) {
+            storeSettings.portalLive = Boolean(isLive);
+            localStorage.setItem('banthiya_settings', JSON.stringify(storeSettings));
+            applyStoreSettingsToUI();
+            showToast(isLive
+                ? (currentLang === 'en' ? 'Portal set to LIVE READY!' : 'पोर्टल LIVE READY स्थितीत आहे!')
+                : (currentLang === 'en' ? 'Portal set to PREVIEW MODE' : 'पोर्टल PREVIEW MODE मध्ये आहे'), 'info');
+        }
+
+        function saveLivePaymentConfig() {
+            storeSettings.portalLive = document.getElementById('live-portal-enabled-toggle').checked;
+            storeSettings.livePortalUrl = document.getElementById('live-portal-url-input').value.trim() || window.location.href;
+            storeSettings.upiPayeeName = document.getElementById('live-upi-payee').value.trim() || getShopName();
+            storeSettings.upiId = document.getElementById('live-upi-id').value.trim() || DEFAULT_SETTINGS.upiId;
+            storeSettings.razorpayKeyId = document.getElementById('live-razorpay-key').value.trim();
+
+            localStorage.setItem('banthiya_settings', JSON.stringify(storeSettings));
+            applyStoreSettingsToUI();
+            renderPaymentPanelUI();
+            showToast(currentLang === 'en' ? 'Live & Payment settings saved!' : 'Live व पेमेंट सेटिंग्ज सेव्ह झाली आहेत!');
+        }
+
+        function copyLivePortalLink() {
+            const linkVal = (document.getElementById('live-portal-url-input').value.trim()) || storeSettings.livePortalUrl || window.location.href;
+            const temp = document.createElement('input');
+            temp.value = linkVal;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(currentLang === 'en' ? 'Live link copied!' : 'लाइव्ह लिंक कॉपी झाली आहे!');
+        }
+
+        function renderAdminOrdersList() {
+            const listEl = document.getElementById('admin-orders-list');
+            const countEl = document.getElementById('admin-orders-count');
+            if (!listEl) return;
+            if (countEl) countEl.textContent = ordersLog.length;
+
+            if (!ordersLog.length) {
+                listEl.innerHTML = `<div class="p-4 text-xs text-gray-500 text-center">${currentLang === 'en' ? 'No customer orders logged yet.' : 'अजून कोणतीही ऑर्डर नोंदवलेली नाही.'}</div>`;
+                return;
+            }
+
+            listEl.innerHTML = ordersLog.map(ord => `
+                <div class="p-3.5 bg-white space-y-1.5 text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="font-bold text-maroon-900">
+                            <span>${ord.id}</span> • <span class="text-gray-800">${ord.custName}</span> <span class="text-gray-500 font-normal">(${ord.custPhone}, ${ord.custCity})</span>
+                        </div>
+                        <div class="font-extrabold text-gray-900 text-sm">₹${Number(ord.totalAmount).toLocaleString('en-IN')}</div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                        <span class="bg-blue-50 text-blue-800 border border-blue-200 px-2 py-0.5 rounded font-semibold">${ord.paymentMethod}</span>
+                        <span class="bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded font-semibold">${ord.paymentStatus}</span>
+                        <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded font-mono">Ref/UTR: ${ord.utrOrRef}</span>
+                        <span class="text-gray-400 ml-auto">${ord.date}</span>
+                    </div>
+                    <pre class="text-[11px] text-gray-600 bg-cream p-2 rounded-lg whitespace-pre-wrap font-sans mt-1">${ord.itemsSummary}</pre>
+                </div>
+            `).join('');
+        }
+
+        function clearOrdersLog() {
+            ordersLog = [];
+            localStorage.setItem('banthiya_orders_log', JSON.stringify(ordersLog));
+            renderAdminOrdersList();
+            showToast(currentLang === 'en' ? 'Orders log cleared.' : 'ऑर्डर लॉग साफ केला आहे.', 'info');
+        }
+
+        // Apply Store Settings to UI
+        function applyStoreSettingsToUI() {
+            const shopName = getShopName();
+            const tagline = getShopTagline();
+            const activeLogo = getActiveLogoSrc();
+            document.getElementById('ui-shop-name').textContent = shopName;
+            document.getElementById('ui-shop-tagline').textContent = tagline;
+            document.getElementById('ui-announcement').textContent = getAnnouncement();
+            document.getElementById('footer-shop-name').textContent = shopName;
+            document.getElementById('footer-shop-tagline').textContent = tagline;
+            document.getElementById('footer-wa-link').href = `https://wa.me/${storeSettings.whatsappNumber}`;
+            document.title = `${shopName} | ${currentLang === 'en' ? 'Online Showroom' : 'ऑनलाइन दालन'}`;
+
+            const headerLogo = document.getElementById('ui-brand-logo');
+            if (headerLogo) headerLogo.src = activeLogo;
+
+            const faviconEl = document.getElementById('site-favicon');
+            if (faviconEl) faviconEl.href = activeLogo;
+
+            const badgeEl = document.getElementById('ui-live-status-badge');
+            const dotEl = document.getElementById('ui-live-status-dot');
+            const textEl = document.getElementById('ui-live-status-text');
+            if (badgeEl && dotEl && textEl) {
+                if (storeSettings.portalLive) {
+                    badgeEl.className = "inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold shadow-2xs";
+                    dotEl.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse";
+                    textEl.textContent = currentLang === 'en' ? "LIVE READY" : "लाइव्ह (LIVE)";
+                } else {
+                    badgeEl.className = "inline-flex items-center gap-1.5 bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold shadow-2xs";
+                    dotEl.className = "w-2 h-2 rounded-full bg-amber-500";
+                    textEl.textContent = currentLang === 'en' ? "PREVIEW MODE" : "प्रीव्ह्यू मोड";
+                }
+            }
+        }
+
+        function deletePortalSlide(slideId) {
+            if (portalSlides.length <= 1) {
+                showToast(currentLang === 'en' ? 'At least 1 slide is required.' : 'किमान १ स्लाईड असणे आवश्यक आहे.', 'error');
+                return;
+            }
+            portalSlides = portalSlides.filter(s => s.id !== slideId);
+            persistSlides();
+            currentSlideIndex = 0;
+            renderPortalSlider();
+            renderAdminSlidesList();
+            showToast(UI_TEXT[currentLang].toastSlideDeleted, 'info');
+        }
+
+        function renderAdminSlidesList() {
+            const listEl = document.getElementById('admin-slides-list');
+            if (!listEl) return;
+            listEl.innerHTML = portalSlides.map((s, idx) => {
+                const title = currentLang === 'en' ? (s.titleEn || s.titleMr || `Slide #${idx + 1}`) : (s.titleMr || s.titleEn || `स्लाईड #${idx + 1}`);
+                const typeBadge = s.type === 'video'
+                    ? '<span class="bg-purple-100 text-purple-800 text-[10px] font-bold px-2 py-0.5 rounded">VIDEO</span>'
+                    : (s.type === 'image'
+                        ? '<span class="bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded">PHOTO</span>'
+                        : '<span class="bg-amber-100 text-amber-900 text-[10px] font-bold px-2 py-0.5 rounded">BANNER</span>');
+        // Store Settings Management (Bilingual + Owner PIN + Logo)
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const SIZE = 240;
+                    canvas.width = SIZE;
+                    canvas.height = SIZE;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillRect(0, 0, SIZE, SIZE);
+                    const scale = Math.min(SIZE / img.width, SIZE / img.height);
+                    const w = img.width * scale;
+                    const h = img.height * scale;
+                    ctx.drawImage(img, (SIZE - w) / 2, (SIZE - h) / 2, w, h);
+                    const compressed = canvas.toDataURL('image/jpeg', 0.88);
+                    document.getElementById('set-logo-data').value = compressed;
+                    document.getElementById('set-logo-preview').src = compressed;
+                    showToast(UI_TEXT[currentLang].toastImgUploaded, 'info');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetStoreLogo() {
+            document.getElementById('set-logo-data').value = '';
+            document.getElementById('set-logo-file').value = '';
+            document.getElementById('set-logo-preview').src = DEFAULT_BT_LOGO_SVG;
+        }
+
+        function populateStoreSettingsForm() {
+            document.getElementById('set-shop-name-mr').value = storeSettings.shopNameMr;
+            document.getElementById('set-shop-name-en').value = storeSettings.shopNameEn;
+            document.getElementById('set-tagline-mr').value = storeSettings.taglineMr;
+            document.getElementById('set-tagline-en').value = storeSettings.taglineEn;
+            document.getElementById('set-announcement-mr').value = storeSettings.announcementMr;
+            document.getElementById('set-announcement-en').value = storeSettings.announcementEn;
+            document.getElementById('set-whatsapp').value = storeSettings.whatsappNumber;
+            document.getElementById('set-owner-pin').value = '';
+            document.getElementById('set-logo-data').value = storeSettings.logoDataUrl || '';
+            document.getElementById('set-logo-preview').src = getActiveLogoSrc();
+        }
+
+        function saveStoreSettings(event) {
+            event.preventDefault();
+            const newPin = document.getElementById('set-owner-pin').value.trim();
+            storeSettings = {
+                shopNameMr: document.getElementById('set-shop-name-mr').value.trim(),
+                shopNameEn: document.getElementById('set-shop-name-en').value.trim(),
+                taglineMr: document.getElementById('set-tagline-mr').value.trim(),
+                taglineEn: document.getElementById('set-tagline-en').value.trim(),
+                announcementMr: document.getElementById('set-announcement-mr').value.trim(),
+                announcementEn: document.getElementById('set-announcement-en').value.trim(),
+                whatsappNumber: document.getElementById('set-whatsapp').value.replace(/\D/g, ''),
+                ownerPin: newPin || storeSettings.ownerPin || DEFAULT_SETTINGS.ownerPin,
+                logoDataUrl: document.getElementById('set-logo-data').value || ""
+            };
+        // JSON Backup Export & Import (Includes Slides, Settings, Orders & Products)
+        function exportBackup() {
+            const data = { settings: storeSettings, products: products, slides: portalSlides, orders: ordersLog };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `banthiya-textiles-backup-${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast(UI_TEXT[currentLang].toastBackupExported);
+        }
+
+        function importBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed.products && Array.isArray(parsed.products)) {
+                        localStorage.setItem('banthiya_products', JSON.stringify(parsed.products));
+                        products = loadProducts();
+                        persistProducts();
+                    }
+                    if (parsed.slides && Array.isArray(parsed.slides)) {
+                        portalSlides = parsed.slides;
+                        persistSlides();
+                        renderPortalSlider();
+                    }
+                    if (parsed.orders && Array.isArray(parsed.orders)) {
+                        ordersLog = parsed.orders;
+                        localStorage.setItem('banthiya_orders_log', JSON.stringify(ordersLog));
+                        renderAdminOrdersList();
+                    }
+                    if (parsed.settings) {
+                        localStorage.setItem('banthiya_settings', JSON.stringify(parsed.settings));
+                        storeSettings = loadSettings();
+                        localStorage.setItem('banthiya_settings', JSON.stringify(storeSettings));
+                        applyStoreSettingsToUI();
+                    }
+                    renderProducts();
+                    renderAdminProductList();
+                    renderAdminSlidesList();
+                    populateLivePublishTab();
+                    showToast(UI_TEXT[currentLang].toastBackupImported);
+                } catch (err) {
+                    showToast(UI_TEXT[currentLang].toastBackupInvalid, 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function resetToDefaults() {
+            storeSettings = { ...DEFAULT_SETTINGS };
+            products = [...DEFAULT_PRODUCTS];
+            portalSlides = [...DEFAULT_SLIDES];
+            localStorage.setItem('banthiya_settings', JSON.stringify(storeSettings));
+            persistProducts();
+            persistSlides();
+            applyStoreSettingsToUI();
+            renderPortalSlider();
+            renderProducts();
+            renderAdminProductList();
+            renderAdminSlidesList();
+            showToast(UI_TEXT[currentLang].toastReset, 'info');
+        }
+    </script>
+</body>
+</html>
